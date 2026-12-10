@@ -16,17 +16,20 @@ from render import Camera, annotate_bin, font
 from rgbd_probe import CAMERA, WIDTH, HEIGHT, DEPTH_PALETTE, DEPTH_STOPS_M, METRES_PER_UNIT, encode_depth
 
 
-TITLES = {"moving_tray":"移动托盘上的金属罐", "jaw_clearance":"三件并排的窄间隙抓取",
-          "lying_pair":"横放的塑料瓶与金属罐", "tight_gap":"相隔 5 毫米的纸盒与玻璃罐",
-          "stacked":"纸盒上叠放织物", "rolling_can":"滚动的横罐",
-          "mixed_eight":"八件垃圾连续分拣", "demo":"纸盒与金属罐分拣", "random":"随机摆位分拣"}
-STAGES = {"ready":"等待相机", "observe":"重新拍摄桌面", "home":"机械臂返回起始位",
-          "open_before_pick":"张开夹爪", "transfer_above_pick":"移向抓取点上方",
-          "orient_above_pick":"调整夹爪方向", "pregrasp":"接近目标", "grasp":"下降到抓取点",
-          "close_on_target":"双指闭合", "lift":"抬起夹爪", "place":"移向分类桶",
-          "release":"松开夹爪", "confirm_release":"检查夹爪开度", "return_home":"机械臂回位",
-          "return_empty":"夹空后直接回位", "finished":"本轮结束"}
-STAGES.update(settle_wrist="等待腕部稳定", verify_settled="确认物体在桶内稳定")
+TITLES = {
+    "moving_tray": "Moving tray", "jaw_clearance": "Jaw clearance",
+    "lying_pair": "Bottle and can on their sides", "tight_gap": "Five-millimetre gap",
+    "stacked": "Fabric on a box", "rolling_can": "Rolling can", "mixed_eight": "Eight-item sort",
+    "demo": "Box and can", "random": "Random placement",
+}
+STAGES = {
+    "ready": "Ready", "observe": "Capture frame", "home": "Return home",
+    "open_before_pick": "Open jaws", "transfer_above_pick": "Approach", "orient_above_pick": "Align wrist",
+    "pregrasp": "Approach", "grasp": "Descend", "close_on_target": "Close jaws", "lift": "Lift",
+    "place": "Transfer to bin", "release": "Release", "confirm_release": "Check jaw opening",
+    "return_home": "Return home", "return_empty": "Return for a new frame", "finished": "Complete",
+    "settle_wrist": "Settle wrist", "verify_settled": "Check bin support",
+}
 PICK_STAGES = {"transfer_above_pick", "orient_above_pick", "pregrasp", "grasp", "close_on_target", "lift"}
 FONTS = {n:font(n) for n in (15,17,19,21,25,27)}
 FPS = 15
@@ -57,31 +60,21 @@ def observation_indices(times, items, stages, rows):
 def information_panel(directory, row, origin_time=0.):
     panel = Image.new("RGB",(324,448),"#183537")
     draw = ImageDraw.Draw(panel)
-    draw.text((14,12),"最近一次视觉识别",font=FONTS[21],fill="#f1f7f1")
+    draw.text((14,12),"Planning frame",font=FONTS[21],fill="#f1f7f1")
     if row is None:
-        draw.text((14,53),"等待本轮第一帧",font=FONTS[17],fill="#bfdbce")
+        draw.text((14,53),"Waiting for first frame",font=FONTS[17],fill="#bfdbce")
         return panel
-    stamp = f"  ·  拍摄于 {row['capture_sim_s']-origin_time:.2f} 秒" if "capture_sim_s" in row else ""
-    draw.text((14,47),"MobileSAM 分割"+stamp,font=FONTS[15],fill="#bfdbce")
+    stamp = f"  /  at {row['capture_sim_s']-origin_time:.2f} s" if "capture_sim_s" in row else ""
+    draw.text((14,47),"MobileSAM mask"+stamp,font=FONTS[15],fill="#bfdbce")
     with Image.open(directory/"observations"/(row["observation_id"]+".png")) as im:
         shot = im.convert("RGB").crop((65,52,564,437)).resize((312,240),Image.Resampling.LANCZOS)
     panel.paste(shot,(6,75))
-    labels = [ITEMS[k][0] for k in row["detected"]]
-    lines = [""]
-    for label in labels:
-        joined = "、".join(filter(None,[lines[-1],label]))
-        if draw.textlength(joined,font=FONTS[17]) > 297:
-            lines.append(label)
-        else:
-            lines[-1] = joined
-    if not labels:
-        lines = ["本帧没有候选抓姿"]
-    for i, line in enumerate(lines):
-        draw.text((14,326+i*23),line,font=FONTS[17],fill="#f4fbf4")
     masks = row.get("mask_instances")
-    detail = (f"分割轮廓 {len(masks)} 个   ·   " if masks is not None else "")+f"候选抓姿 {row['candidate_count']} 个"
-    draw.text((14,386),detail,font=FONTS[15],fill="#bfdbce")
-    draw.text((14,415),f"CPU 感知耗时  {row['timings']['perception_s']:.2f} 秒",font=FONTS[15],fill="#bfdbce")
+    count = row["candidate_count"]
+    detail = f"{len(masks)} masks   /   {count} grasp candidates" if masks is not None else f"{count} grasp candidates"
+    draw.text((14,335), detail, font=FONTS[17], fill="#f4fbf4")
+    draw.text((14,372), f"CPU inference   {row['timings']['perception_s']:.2f} s",
+              font=FONTS[15], fill="#bfdbce")
     return panel
 
 
@@ -152,20 +145,20 @@ def wrong_arrival(arrivals):
     for key,actual in arrivals.items():
         expected = f"{ITEMS[key][1]}{ITEMS[key][2]}"
         if actual != expected:
-            return f"{ITEMS[key][0]}误入 {actual}，应进 {expected}"
+            return f"{ITEMS[key][0]} in {actual}, expected {expected}"
     return ""
 
 
 def physical_status(action, stage, t):
     if stage=="return_empty":
-        return "夹爪已闭到底，空手回位复拍", "#a93f24"
+        return "Empty grasp. Returning for a new frame.", "#a93f24"
     key = action["prediction"]
     marks = action["physics"].get("checkpoints",{})
     closed = marks.get("after_close_on_target")
     lifted = marks.get("after_lift")
     released = marks.get("after_release")
     if released and t >= released["sim_s"]:
-        return "夹爪已在桶位打开", "#436761"
+        return "Gripper open over bin", "#436761"
     touched = []
     for event in action["physics"].get("first_contacts",[]):
         if event["first_sim_s"] > t:
@@ -175,15 +168,15 @@ def physical_status(action, stage, t):
             if item in ITEMS and item!=key and item not in touched:
                 touched.append(item)
     if touched:
-        return "指垫碰到相邻物体："+"、".join(ITEMS[item][0] for item in touched), "#a93f24"
+        return "Pad contact: "+", ".join(ITEMS[item][0] for item in touched), "#a93f24"
     if closed and t >= closed["sim_s"] and key not in closed["both_pads"]:
-        return "闭合时双指没有夹住目标", "#a93f24"
+        return "No two-pad contact at closure", "#a93f24"
     if lifted and t >= lifted["sim_s"]:
         if key not in lifted["both_pads"]:
-            return "抬起后目标未在两指间", "#a93f24"
-        return "抬起后双指仍夹住目标", "#22694f"
+            return "Object lost during lift", "#a93f24"
+        return "Two-pad contact after lift", "#22694f"
     if closed and t >= closed["sim_s"]:
-        return "双指已接触目标", "#22694f"
+        return "Both pads in contact", "#22694f"
     return STAGES.get(stage,stage), "#436761"
 
 
@@ -197,19 +190,19 @@ def encoder_command(path, width, height):
 def parallel_canvas():
     page = Image.new("RGB",(1280,744),"#152c32")
     draw = ImageDraw.Draw(page)
-    draw.text((16,10),"双臂并行抓取",font=FONTS[27],fill="#f0f5ef")
-    draw.text((220,19),"MuJoCo 物理仿真",font=FONTS[19],fill="#bdcec7")
-    draw.text((16,63),"工位全景",font=FONTS[21],fill="#e3eee6")
-    draw.text((648,63),"工位相机 · RGB",font=FONTS[21],fill="#e3eee6")
+    draw.text((16,10),"Parallel sort",font=FONTS[27],fill="#f0f5ef")
+    draw.text((220,19),"MuJoCo",font=FONTS[19],fill="#bdcec7")
+    draw.text((16,63),"Workcell",font=FONTS[21],fill="#e3eee6")
+    draw.text((648,63),"Workcell RGB",font=FONTS[21],fill="#e3eee6")
     draw.text((1083,67),"640 × 480",font=FONTS[17],fill="#afc7bf")
     draw.line((638,582,638,726),fill="#385059")
-    draw.text((881,591),"同帧深度 · 光轴距离",font=FONTS[21],fill="#ecf3ec")
+    draw.text((881,591),"Aligned depth",font=FONTS[21],fill="#ecf3ec")
     lo = round(DEPTH_STOPS_M[0]/METRES_PER_UNIT)
     ramp = Image.fromarray(DEPTH_PALETTE[None,lo:]).resize((210,12))
     page.paste(ramp,(882,637))
     draw.text((881,656),"0.35 m",font=FONTS[17],fill="#d2dfd6")
     draw.text((1037,656),"2.0 m",font=FONTS[17],fill="#d2dfd6")
-    draw.text((881,695),"深灰表示无有效深度",font=FONTS[15],fill="#afc7bf")
+    draw.text((881,695),"Dark gray: no depth return",font=FONTS[15],fill="#afc7bf")
     return page
 
 
@@ -217,11 +210,11 @@ def sensor_panel(camera, qpos):
     rgb,z_m = camera.rgbd(qpos,CAMERA)
     panel = Image.new("RGB",(324,448),"#183537")
     draw = ImageDraw.Draw(panel)
-    draw.text((10,8),"当前工位相机 · RGB",font=FONTS[21],fill="#f1f7f1")
+    draw.text((10,8),"Workcell RGB",font=FONTS[21],fill="#f1f7f1")
     panel.paste(Image.fromarray(rgb).resize((312,234)),(6,43))
     depth = Image.fromarray(DEPTH_PALETTE[encode_depth(z_m)])
     panel.paste(depth.resize((192,144),Image.Resampling.NEAREST),(6,292))
-    draw.text((205,296),"同帧深度",font=FONTS[17],fill="#dbe8df")
+    draw.text((205,296),"Depth",font=FONTS[17],fill="#dbe8df")
     lo = round(DEPTH_STOPS_M[0]/METRES_PER_UNIT)
     panel.paste(Image.fromarray(DEPTH_PALETTE[None,lo:]).resize((108,9)),(205,341))
     draw.text((205,358),"0.35–2.0 m",font=FONTS[15],fill="#bfd1c8")
@@ -265,19 +258,19 @@ def encode_parallel(trajectory, *, output=None, variant="standard"):
                     page.paste(depth.resize((208,156),Image.Resampling.NEAREST),(644,578))
                     draw = ImageDraw.Draw(page)
                     elapsed = times[i]-times[0]
-                    draw.text((623,16),f"仿真 {elapsed:05.1f} 秒",font=FONTS[21],fill="#e8f3ef")
-                    draw.text((850,16),"1× 原速",font=FONTS[21],fill="#bdcec7")
-                    draw.text((1069,16),f"入桶  {int(done[i])} / {total}",font=FONTS[21],fill="#9be8c3")
-                    for j,(side,tag,accent) in enumerate((("L","左臂","#9be8c3"),("R","右臂","#ffcf88"))):
+                    draw.text((623,16),f"Sim {elapsed:05.1f} s",font=FONTS[21],fill="#e8f3ef")
+                    draw.text((850,16),"1x",font=FONTS[21],fill="#bdcec7")
+                    draw.text((1069,16),f"Sorted  {int(done[i])} / {total}",font=FONTS[21],fill="#9be8c3")
+                    for j,(side,tag,accent) in enumerate((("L","Left","#9be8c3"),("R","Right","#ffcf88"))):
                         key,stage = str(items[i,j]),str(stages[i,j])
                         y = 601+64*j
                         draw.text((20,y),tag,font=FONTS[21],fill=accent)
                         if key:
                             label,_,index,*_ = ITEMS[key]
-                            draw.text((99,y),f"{label}  →  {side}{index}",font=FONTS[21],fill="#eaf1eb")
+                            draw.text((99,y),f"{label} to {side}{index}",font=FONTS[21],fill="#eaf1eb")
                             draw.text((338,y+3),STAGES.get(stage,stage),font=FONTS[19],fill="#bdcec7")
                         else:
-                            draw.text((99,y),"待命",font=FONTS[21],fill="#bdcec7")
+                            draw.text((99,y),"Idle",font=FONTS[21],fill="#bdcec7")
                     proc.stdin.write(page.tobytes())
                 proc.stdin.close()
                 if proc.wait():
@@ -331,7 +324,7 @@ def encode(directory, name="demo", *, output=None):
                 neighbour = displaced_neighbour(action,t)
                 if neighbour:
                     # The replay uses recorded body states to show the contact outcome.
-                    # The camera that actually supplied the planner is in the right panel.
+                    # The right panel holds the observation used for this plan.
                     drop = np.asarray(bin_center(neighbour[1][0],int(neighbour[1][1])))
                     center = (drop+grasp_position(camera,action)[:2])*.5
                     point_camera(model,[*center,TABLE_Z-.05],np.array([.05,-.96,.73]),41)
@@ -340,51 +333,49 @@ def encode(directory, name="demo", *, output=None):
                 if view=="overview" and key and stage!="return_empty":
                     annotate_bin(frame,camera,key)
                 if name=="moving_tray" and action and view=="front" and stage in PICK_STAGES:
-                    mark_point(frame,camera,grasp_position(camera,action),"拍照抓点")
+                    mark_point(frame,camera,grasp_position(camera,action),"Observed grasp")
                 if neighbour:
                     obj,destination = neighbour
                     xyz = camera.d.body(obj).xpos
                     inside = np.all(np.abs(xyz[:2]-drop)<[.14,.12]) and xyz[2]<BIN_RIM_Z
-                    label = ITEMS[obj][0]+(f" · 进入 {destination}" if inside else "")
+                    label = ITEMS[obj][0]+(f" in {destination}" if inside else "")
                     mark_point(frame,camera,xyz,label)
                 page = Image.new("RGB",(1424,610),"#f0f3ee")
                 draw = ImageDraw.Draw(page)
-                draw.text((20,12),TITLES.get(name,"双臂垃圾分拣"),font=FONTS[27],fill="#173638")
-                if trial.get("speed_profile","default") != "default":
-                    draw.text((470,21),"高速运动轨迹",font=FONTS[17],fill="#315950")
-                draw.text((761,19),f"仿真  {t-times[0]:05.1f} 秒     1× 原速",font=FONTS[19],fill="#315950")
+                draw.text((20,12),TITLES.get(name,"Dual-arm sort"),font=FONTS[27],fill="#173638")
+                draw.text((761,19),f"Sim  {t-times[0]:05.1f} s     1x",font=FONTS[19],fill="#315950")
                 page.paste(frame,(16,64))
                 page.paste(sensor_panel(sensor,q[i]),(748,64))
                 page.paste(panels[source],(1084,64))
-                task,detail,colour = "拍摄工作台",STAGES.get(stage,stage),"#436761"
+                task,detail,colour = "Capture workcell",STAGES.get(stage,stage),"#436761"
                 if action:
-                    task = f"第 {number} 次抓取   {ITEMS[key][0]} → {action['destination']}"
+                    task = f"Pick {number} / {ITEMS[key][0]} to {action['destination']}"
                     if stage=="return_empty":
-                        task = f"第 {number} 次抓取   空手回位"
+                        task = f"Pick {number} / empty return"
                     detail,colour = physical_status(action,stage,t)
                 if stage=="finished":
-                    task = f"本轮结束   正确落桶 {correct} / {expected} 件"
+                    task = f"Complete    {correct}/{expected} in correct bins"
                     left = trial.get("referee_left_on_table",[])
                     wrong = wrong_arrival(trial["referee_final_bins"])
                     if wrong:
                         detail,colour = wrong,"#a93f24"
                     elif left and trial["stop"]=="no_visual_candidates":
-                        detail,colour = f"桌面剩 {len(left)} 件，本帧没有候选抓姿","#a93f24"
+                        detail,colour = f"{len(left)} left on table. No grasp candidates.","#a93f24"
                     elif trial["stop"]=="no_collision_free_path":
-                        detail,colour = "候选路径均未通过预检","#a93f24"
+                        detail,colour = "All candidate paths rejected","#a93f24"
                     elif trial["stop"]=="action_limit":
-                        detail,colour = "达到本轮尝试次数上限","#a93f24"
+                        detail,colour = "Attempt limit reached","#a93f24"
                     else:
-                        detail = f"抓取尝试 {len(actions)} 次，通过 {total_success} 次"
+                        detail = f"{total_success}/{len(actions)} attempts passed"
                 draw.text((20,526),task,font=FONTS[25],fill="#173638")
                 draw.text((20,567),detail,font=FONTS[19],fill=colour)
                 previous = [a for a in actions if not a["verified_success"] and a.get("end_sim_s",np.inf)<=t]
-                draw.text((761,529),f"已通过验收的抓取   {int(done[i])} 次",font=FONTS[17],fill="#436761")
+                draw.text((761,529),f"Verified picks   {int(done[i])}",font=FONTS[17],fill="#436761")
                 if previous:
                     last = previous[-1]
                     miss = "no_stable_two_pad_contact" in last.get("failure_reasons",[])
-                    detail = wrong_arrival(last["actual_arrivals"]) or ("双指未夹住目标" if miss else "未通过验收")
-                    draw.text((761,565),"此前失败 · "+detail,font=FONTS[15],fill="#a93f24")
+                    detail = wrong_arrival(last["actual_arrivals"]) or ("No two-pad contact" if miss else "Attempt failed")
+                    draw.text((761,565),"Prior miss / "+detail,font=FONTS[15],fill="#a93f24")
                 proc.stdin.write(page.tobytes())
             proc.stdin.close()
             if proc.wait():

@@ -101,17 +101,18 @@ class Camera:
         else:self.renderer.close()
 
 def font(sz,bold=False):
-    candidates=["/System/Library/Fonts/STHeiti Medium.ttc","/System/Library/Fonts/Supplemental/Arial Unicode.ttf",
-                "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
-                "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"]
+    candidates = ["/System/Library/Fonts/Helvetica.ttc", "/System/Library/Fonts/Supplemental/Arial.ttf",
+                  "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"]
     for p in candidates:
         if Path(p).exists():return ImageFont.truetype(p,sz)
     return ImageFont.load_default(size=sz)
 
 FONTS={s:font(s) for s in (15,17,19,21,24,28,31)}
-PHRASE={"ready":"取料准备","approach":"移动至物体上方","descend":"对准抓取点","grip":"两指闭合","lift":"提起物体",
-        "carry":"移向目标桶","place":"降低放置高度","release":"松爪落桶","return":"机械臂回位"}
-DEST={"L1":"纸盒 / 纸包装","L2":"塑料瓶","L3":"废玻璃","R1":"塑料餐盒、袋及其他塑料","R2":"织物","R3":"金属罐"}
+PHRASE = {"ready": "Ready", "approach": "Approach", "descend": "Align", "grip": "Close jaws",
+          "lift": "Lift", "carry": "Transfer", "place": "Lower", "release": "Release", "return": "Return"}
+DEST = {"L1": "Paper packaging", "L2": "Plastic bottles", "L3": "Glass",
+        "R1": "Mixed plastics", "R2": "Fabric", "R3": "Cans"}
+
 def text(d,p,label,size,color):
     d.text(p,label,font=FONTS[size],fill=color,stroke_width=0)
 
@@ -137,16 +138,16 @@ def panel(image,t,stage,key,done,total,rate):
     page=Image.new("RGB",(1280,720),"#101F26")
     page.paste(image,(0,76));draw=ImageDraw.Draw(page)
     white="#EDF2EF";muted="#A4B2B2";green="#8BDABD";amber="#F2BD77"
-    text(draw,(28,17),"双臂干垃圾分拣",31,white)
+    text(draw,(28,17),"Dual-arm sorting",31,white)
     text(draw,(287,26),"DUCO GCR5-910   /   CTEK CTAG2F120S",19,muted)
-    text(draw,(995,24),"MuJoCo  ·  仿真回放",21,green)
+    text(draw,(995,24),"MuJoCo replay",21,green)
     x=982
-    text(draw,(x,98),"当前物料",17,muted)
-    label=ITEMS[key][0] if key else ("分拣完成" if done==total else "中央抓取区")
+    text(draw,(x,98),"Item",17,muted)
+    label=ITEMS[key][0] if key else ("Complete" if done==total else "Pickup area")
     text(draw,(x,131),label,28,white)
     text(draw,(x,179),PHRASE[stage],19,green if key else muted)
     draw.line((x,227,1248,227),fill="#37474C")
-    text(draw,(x,245),"目标桶位",17,muted)
+    text(draw,(x,245),"Destination",17,muted)
     target=(ITEMS[key][1]+str(ITEMS[key][2])) if key else ""
     left_y=294
     for j,(dest,lbl) in enumerate(DEST.items()):
@@ -157,9 +158,9 @@ def panel(image,t,stage,key,done,total,rate):
         text(draw,(x+4,y),dest,21,color)
         text(draw,(x+51,y+1),lbl,17,white if active else muted)
     draw.line((x,602,1248,602),fill="#37474C")
-    text(draw,(x,620),f"已入桶   {done} / {total}",24,white)
-    text(draw,(28,688),"场景尺寸为估计值   ·   六桶分流依据二期联调手册",17,muted)
-    text(draw,(965,687),f"仿真 {t:05.1f} s     |     {rate:g} 倍速",17,muted)
+    text(draw,(x,620),f"Sorted   {done} / {total}",24,white)
+    text(draw,(28,688),"Simulated workcell dimensions",17,muted)
+    text(draw,(965,687),f"{t:05.1f} sim s     |     {rate:g}x",17,muted)
     return page
 
 def render(replay,out,ffmpeg,rate):
@@ -169,7 +170,6 @@ def render(replay,out,ffmpeg,rate):
     traces=json.loads((Path(replay).parent/'results.json').read_text());total=len(traces)
     times=np.arange(timeline[0],timeline[-1]+.001,rate/fps)
     indices=np.clip(np.searchsorted(timeline,times),0,len(timeline)-1).tolist()
-    indices += [len(timeline)-1]*fps
     cmd=[ffmpeg,"-v","error","-y","-f","rawvideo","-pix_fmt","rgb24","-s","1280x720","-r",str(fps),
          "-i","-","-an","-vcodec","libx264","-preset","veryfast","-crf","19","-pix_fmt","yuv420p","-movflags","+faststart",str(out)]
     proc=subprocess.Popen(cmd,stdin=subprocess.PIPE)
@@ -188,7 +188,7 @@ def render(replay,out,ffmpeg,rate):
 def main():
     ap=argparse.ArgumentParser(description=__doc__);ap.add_argument("--replay",type=Path,default=ROOT/"results/replay.npz")
     ap.add_argument("--output",type=Path,default=ROOT/"sorting.mp4");ap.add_argument("--ffmpeg",default=shutil.which("ffmpeg"))
-    ap.add_argument("--rate",type=float,default=3.0);ap.add_argument("--still",choices=["overview","front","top"])
+    ap.add_argument("--rate",type=float,default=1.0);ap.add_argument("--still",choices=["overview","front","top"])
     args=ap.parse_args()
     if args.still:
         m=mj.MjModel.from_xml_path(str(ROOT/"workcell.xml"));cam=Camera(m,1100,700)

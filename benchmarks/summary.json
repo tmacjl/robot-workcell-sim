@@ -1,8 +1,8 @@
 {
-  "计时口径": {
-    "在线": "从第一张用于抓取的 RGB-D 帧到最后一次复检。",
-    "固定场景并行": "保留上一轮的抓姿、双臂出手顺序、夹爪时序及关节限速，同时重新积分两个机器人与自由物体。载物路径才是这次的实验变量。该组没有逐件在线重识别。",
-    "视频": "15 fps，1 秒视频对应 1 秒仿真。在线录像包括开始和结束的展示。"
+  "clocks": {
+    "online": "First RGB-D capture to final inspection, in simulation seconds.",
+    "parallel": "Initial state to last control tick. Grasps and arm order are fixed.",
+    "video": "15 fps. One second of video per second of simulation."
   },
   "camera": {
     "name": "workcell_rgbd",
@@ -738,83 +738,32 @@
     }
   },
   "video_checks": {
-    "67.62_s": {
-      "frames": 1015,
+    "media/online-1x.mp4": {
+      "frames": 1310,
       "fps": 15,
-      "simulation_s": 67.62,
-      "duration_s": 67.666667,
+      "video_s": 87.333333,
+      "recorded_trajectory_s": 87.36,
       "camera": "workcell_rgbd",
-      "columns": [
-        "simulation_s",
-        "overview_mae",
-        "sensor_rgb_mae",
-        "sensor_depth_mae"
-      ],
-      "decoded_frame_comparisons": [
-        [
-          0.0,
-          1.5131515267733215,
-          1.8325366169917452,
-          3.419039694280079
-        ],
-        [
-          8.540000000000001,
-          1.5751527229892615,
-          1.8767589396595807,
-          3.508762738330046
-        ],
-        [
-          33.8,
-          1.4585696088099935,
-          1.8534635473738037,
-          3.3630937705456936
-        ],
-        [
-          67.6,
-          1.437397271531887,
-          1.756457054934619,
-          3.2880608974358974
-        ]
-      ]
+      "checked_frames": 4,
+      "max_mean_absolute_pixel_error": 3.297
     },
-    "60.62_s": {
+    "media/moving-tray-1x.mp4": {
+      "frames": 284,
+      "fps": 15,
+      "video_s": 18.933333,
+      "recorded_trajectory_s": 18.96,
+      "camera": "workcell_rgbd",
+      "checked_frames": 4,
+      "max_mean_absolute_pixel_error": 3.271
+    },
+    "media/parallel-1x.mp4": {
       "frames": 910,
       "fps": 15,
-      "simulation_s": 60.620000000000005,
-      "duration_s": 60.666667,
+      "video_s": 60.666667,
+      "recorded_trajectory_s": 60.62,
       "camera": "workcell_rgbd",
-      "columns": [
-        "simulation_s",
-        "overview_mae",
-        "sensor_rgb_mae",
-        "sensor_depth_mae"
-      ],
-      "decoded_frame_comparisons": [
-        [
-          0.0,
-          1.5131515267733215,
-          1.8325366169917452,
-          3.419039694280079
-        ],
-        [
-          8.540000000000001,
-          1.5601771951932208,
-          1.989115348089707,
-          3.4024593195266273
-        ],
-        [
-          30.34,
-          1.491353687267149,
-          1.776660320330192,
-          3.3978468113083498
-        ],
-        [
-          60.6,
-          1.4901700270290015,
-          1.7851068832639345,
-          3.376171104536489
-        ]
-      ]
+      "checked_frames": 4,
+      "max_mean_absolute_pixel_error": 3.419
     }
   }
 }

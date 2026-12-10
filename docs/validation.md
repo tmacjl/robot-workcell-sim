@@ -1,46 +1,18 @@
-# 验证记录与下一轮实机试验
+# Benchmarks
 
-## 先读懂三个分母
+A pick passes when both pads grip the object, it rises more than 7 cm, and it settles in the assigned bin without unintended contact. The scorer requires ten consecutive control ticks with support and a speed below 4 cm/s. A trial must pass every attempt and sort every item. [Scoring](../workcell/phase2_cycle.py)
 
-**正确入桶**按物体计数，分母是本轮投放前的物料总数。**动作通过**按抓取尝试计数，复抓另算一次。**整轮通过**要求每件落在指定桶、台上无遗留且每次尝试均通过。因此移动托盘可以出现 1/1 件入对桶、1/2 次动作通过、整轮失败。[评分实现](../workcell/cpu_sort.py)
+| Vision run | Items in correct bins | Attempts passed | Simulation seconds |
+| --- | ---: | ---: | ---: |
+| [Eight items, taught route](../benchmarks/online/taught/results.json) | 8/8 | 8/8 | 93.64 |
+| [Same layout, shorter carry](../benchmarks/online/mixed-eight/results.json) | 8/8 | 8/8 | 86.72 |
+| [Random layout, seed 20261209](../benchmarks/online/random-20261209/results.json) | 8/8 | 8/8 | 84.00 |
+| [Random layout, seed 20261210](../benchmarks/online/random-20261210/results.json) | 8/8 | 8/8 | 85.60 |
+| [Moving tray](../benchmarks/online/moving-tray/results.json) | 1/1 | 1/2 | 17.16 |
+| [Tight jaw clearance](../benchmarks/online/jaw-clearance/results.json) | 2/3 | 1/2 | 21.40 |
 
-每次动作检查双指接触至少三个采样点、抬升超过 7 cm、无意外接触、松开后由桶底或桶内物体支撑，并在目标桶内连续十个控制周期满足稳定条件。可从报告中同一个观测 ID 追到预测类别、候选、动作与实物落点。[执行与落桶判定](../workcell/phase2_cycle.py)
+Timing starts at the first camera frame and ends at the final inspection. In the 86.72 s run, opening and closing the jaws took 28.06 simulation seconds. Median inverse kinematics time was 6.4 ms on the host.
 
-## 在线逐件视觉
+On the moving tray, the can reached R3 on the second attempt. In the tight layout, the box reached L1 but the fingers struck two neighbouring objects. The scorer marked that pick as failed.
 
-从第一张用于抓取的 RGB-D 帧计到最后一次复检。以下各行使用同一 CPU 感知后端，时间取自 MuJoCo 时钟。种子控制物体摆位。每行均链接该次运行的完整报告。
-
-| 摆位与持物路径 | 仿真秒 | 正确入桶 | 动作通过 | 拍照次数 | 整轮 |
-| --- | ---: | ---: | ---: | ---: | --- |
-| [八件固定 · 原示教路径](../benchmarks/online/taught/results.json) | 93.64 | 8/8 | 8/8 | 9 | 通过 |
-| [同一摆位 · 经检查的短路径](../benchmarks/online/mixed-eight/results.json) | 86.72 | 8/8 | 8/8 | 9 | 通过 |
-| [八件随机 · 种子 20261209](../benchmarks/online/random-20261209/results.json) | 84.00 | 8/8 | 8/8 | 9 | 通过 |
-| [八件随机 · 种子 20261210](../benchmarks/online/random-20261210/results.json) | 85.60 | 8/8 | 8/8 | 9 | 通过 |
-| [移动托盘 · 4 cm/s](../benchmarks/online/moving-tray/results.json) | 17.16 | 1/1 | 1/2 | 3 | 失败 |
-| [三件并排 · 窄间隙](../benchmarks/online/jaw-clearance/results.json) | 21.40 | 2/3 | 1/2 | 3 | 失败 |
-
-**移动托盘。** 第一次未形成双指夹持，抬升后没有新物体入桶。第二次复拍、重算抓姿，金属罐进入 R3。可以先看录像，再在报告中比较两次的 `failure_reasons` 和 `actual_arrivals`。[原速录像](../media/moving-tray-1x.mp4) · [逐次动作](../benchmarks/online/moving-tray/results.json)
-
-**窄间隙。** 纸盒进了 L1，但左爪两个指垫分别碰到金属罐和另一件塑料制品，因此该动作失败。第二次将塑料制品放入 R1。最后一帧没有返回可执行候选，评分器仍在桌上检出金属罐。[接触对与桌面遗留](../benchmarks/online/jaw-clearance/results.json)
-
-## 速度还能从哪里来
-
-在 86.72 秒这轮，八次动作的夹爪闭合累计 **14.08 仿真秒**，释放累计 **13.98 仿真秒**，回 Home 累计 **8.64 仿真秒**。其中一部分用于建立夹持和等候开爪。下一项对照可保持爪速，在反馈显示夹持或开口到位时切换阶段，继续考核空抓、掉落和邻件接触。
-
-同一轮八个有候选的观测中，单次规划中位数为 **82.2 ms**，其中 IK 为 **6.4 ms**，每帧感知为 **1.27 秒**。这三项取自电脑墙钟。建议先测感知能否和上一件回程重叠，同时校验取料台在采图后有无移动。仿真秒与墙钟秒不能直接相加用来推算产能。[原始分段计时](../benchmarks/online/mixed-eight/results.json)
-
-## 固定抓姿的双臂对照
-
-在同一摆位、相同抓姿、出手顺序和关节限速下，只改变持物路线。示教路线 **67.62 秒**，新路线 **60.62 秒**，分别有 22.92 和 21.20 秒是双臂同时运动。两轮均以 8/8 件稳定落在正确桶位结束。每 2 ms 检查一次接触，两轮均未记录意外机械臂接触或受监控的载物接触。这组数据用于比较路径和并行调度。[示教组](../benchmarks/parallel/taught/verification.json) · [短路径组](../benchmarks/parallel/shortcut/verification.json)
-
-`make verify` 用记录的初始状态和每个 20 ms 控制周期的伺服目标重新推进物理，再逐帧对照已保存的关节及物体位姿。轨迹、接触、稳定落桶三项均通过才返回成功。它复核已记录的控制序列，不会为新物体生成在线抓姿。[验证程序](../workcell/verify_parallel.py)
-
-## 后续如何对照真实工位
-
-| 决策 | 建议的对照 | 每轮必须留存的观测 |
-| --- | --- | --- |
-| 是否采用较短持物路径 | 同一批物料记录摆位，用两条路径交替执行。控制夹爪设置、臂速和桶位 | 首帧至最后复检的墙钟时间、正确入桶、桶沿接触、掉落和重试 |
-| 是否投入移动目标跟踪 | 同一只罐、同一起始位，从静止与不同托盘速度分别开始 | 曝光、发出动作、夹爪闭合时间戳，罐体位移，首抓和最终结果 |
-| 拥挤场景先改视觉还是先改手爪 | 保留同样的三件物料，逐步改变邻件间距与姿态 | 每帧掩码及候选、实际指爪净空、触碰对象、最后留在桌上的物体 |
-
-三组静态八件摆位只能说明这些摆位的结果。实机试验需同时保存成功与失败轮次，才能估算现场成功率和连续产能。
+With fixed grasps, both arms could move at once. Shortening the carry route reduced the run from 67.62 to 60.62 simulation seconds. Both runs sorted all eight items with zero unexpected contacts. [Control recordings](../benchmarks/parallel) · [Parallel replay](../media/parallel-1x.mp4)

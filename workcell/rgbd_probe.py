@@ -128,16 +128,16 @@ def preview(rgb, depth):
     z_rgb = DEPTH_PALETTE[np.minimum(depth, len(DEPTH_PALETTE)-1)]
     canvas = Image.new("RGB", (1320, 586), "#142429")
     c = ImageDraw.Draw(canvas)
-    c.text((14, 10), "虚拟工位相机  /  彩色图", font=font(25), fill="#F3F5F0")
-    c.text((666, 10), "同帧对齐深度  /  光轴距离", font=font(25), fill="#F3F5F0")
+    c.text((14, 10), "Workcell camera / RGB", font=font(25), fill="#F3F5F0")
+    c.text((666, 10), "Aligned depth / optical axis", font=font(25), fill="#F3F5F0")
     canvas.paste(Image.fromarray(rgb), (14, 52))
     canvas.paste(Image.fromarray(z_rgb), (666, 52))
-    c.text((14, 547), "640 × 480   ·   估计机位   ·   理想针孔相机", font=font(17), fill="#C4D3D2")
+    c.text((14, 547), "640 x 480  /  Simulated pinhole camera", font=font(17), fill="#C4D3D2")
     indices = np.linspace(round(DEPTH_STOPS_M[0]/METRES_PER_UNIT),len(DEPTH_PALETTE)-1,210).astype(int)
     bar = DEPTH_PALETTE[indices][None,:,:].repeat(12,axis=0)
     canvas.paste(Image.fromarray(bar), (730,555))
     c.text((667,547),"0.35 m",font=font(17),fill="#C4D3D2")
-    c.text((950,547),"2.0 m    深灰为无有效深度",font=font(17),fill="#C4D3D2")
+    c.text((950,547),"2.0 m    Gray: no return",font=font(17),fill="#C4D3D2")
     return canvas
 
 def main():

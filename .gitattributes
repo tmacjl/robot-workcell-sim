@@ -1,0 +1,13 @@
+*.py text eol=lf
+*.sh text eol=lf
+*.command text eol=lf
+*.patch -text
+*.stl binary
+*.npz binary
+*.jpg binary
+*.png binary
+*.mp4 binary
+# Preserve the original whitespace in upstream artifacts and unified diff context lines.
+workcell/assets/gcr5_910.urdf -whitespace
+workcell/cpu_backend.patch -whitespace
+workcell/cpu_vendor/MobileSAM/** -whitespace

@@ -1,0 +1,13 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+.cache/
+runs/
+workcell/cpu_runs/
+workcell/results/
+workcell/MUJOCO_LOG.TXT
+workcell/cpu_env/*
+!workcell/cpu_env/pixi.toml
+!workcell/cpu_env/pixi.lock
+workcell/cpu_vendor/MobileSAM/weights/

@@ -1,0 +1,63 @@
+--- a/garbage_sorting/control/tcp_cycle.py
++++ b/garbage_sorting/control/tcp_cycle.py
+@@ -551,4 +551,13 @@
+ 
+ 
++def accepted_grasp_backend(cfg, name):
++    if name == 'official_anygrasp_2026_07':
++        return True
++    return (name == 'mobilesam_rgbd_jaws_cpu_v1' and cfg.get('cpu_simulation') is True
++            and cfg.get('robot_ip') in ('left-mujoco.invalid', 'right-mujoco.invalid')
++            and cfg.get('path_commissioned') is False
++            and cfg.get('calibration', {}).get('camera_serial') == 'SIM_DUCO_01')
++
++
+ def build_plan(result, cfg, *, selection_policy='screened', current_tcp=None,
+                keep_current_orientation=False):
+@@ -571,9 +580,9 @@
+         raise ValueError('unknown candidate selection policy')
+     if (result.get('schema') != 'garbage_sorting.grasps.v1'
+-            or result.get('backend') != 'official_anygrasp_2026_07'
++            or not accepted_grasp_backend(cfg, result.get('backend'))
+             or result.get('inference_executed') is not True
+             or result.get('coordinate_frame') != 'camera_optical' or result.get('units') != 'm'
+             or result.get('status') != 'candidates'):
+-        raise ValueError('expected completed real AnyGrasp camera-frame candidates')
++        raise ValueError('unexpected grasp backend or incomplete camera-frame result')
+     target = result.get('target') or {}
+     if not target.get('class_id') or not target.get('sam_frame_id'):
+@@ -802,6 +811,7 @@
+                 grasp_z_limit=z_limit,
+                 board_lift_m=board_lift,
+-                sdk_candidate_pose_preserved=not (keep_current_orientation or z_limit['clamped'] or board_lift),
+-                sdk_collision_result_applies_to_executed_pose=not (keep_current_orientation or z_limit['clamped'] or board_lift),
++                grasp_backend=result['backend'],
++                sdk_candidate_pose_preserved=result['backend'] == 'official_anygrasp_2026_07' and not (keep_current_orientation or z_limit['clamped'] or board_lift),
++                sdk_collision_result_applies_to_executed_pose=result['backend'] == 'official_anygrasp_2026_07' and not (keep_current_orientation or z_limit['clamped'] or board_lift),
+                 holding_transfer_via_home=via_home,
+                 holding_home_blend_radius_m=home_radius,
+--- a/garbage_sorting/coordination/arm_planning.py
++++ b/garbage_sorting/coordination/arm_planning.py
+@@ -6,5 +6,5 @@
+ 
+ from garbage_sorting.control.tcp_cycle import (
+-    build_plan, GraspCandidateRejected, FRAME, tip_tcp_transform, pose_matrix,
++    accepted_grasp_backend, build_plan, GraspCandidateRejected, FRAME, tip_tcp_transform, pose_matrix,
+     orientation_distance_deg, pick_orientation_limit, pick_orientation_mode,
+     pick_orientation_distance_deg, pick_tilt_tolerance, cycle_order, clamp_grasp_z, rejects_grasp_height, board_lift_m,
+@@ -159,6 +159,6 @@
+         if item.camera_serial != config['calibration']['camera_serial']:
+             raise ValueError('camera does not match this arm calibration')
+-        if item.backend != 'official_anygrasp_2026_07' or not item.inference_executed:
+-            raise ValueError('expected completed official AnyGrasp inference')
++        if not accepted_grasp_backend(config, item.backend) or not item.inference_executed:
++            raise ValueError('unexpected grasp backend or incomplete inference')
+         if item.assigned_arm != arm or ownership.get(item.class_id) != arm:
+             raise ValueError('candidate class belongs to a different arm')
+@@ -177,5 +177,5 @@
+         key = (item.class_id, item.instance_id)
+         result = grouped.setdefault(key, dict(schema='garbage_sorting.grasps.v1',
+-            backend='official_anygrasp_2026_07', inference_executed=True,
++            backend=item.backend, inference_executed=True,
+             coordinate_frame='camera_optical', units='m', status='candidates',
+             target=dict(class_id=item.class_id, instance_id=item.instance_id,

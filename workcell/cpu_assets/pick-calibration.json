@@ -1,0 +1,26 @@
+{
+  "vision_surface": {
+    "z": 0.8200000000000001,
+    "bounds": [
+      -0.345,
+      0.345,
+      -0.43299999999999994,
+      0.363
+    ],
+    "open_pad_bounds_tcp_m": [
+      0.07200000000000009,
+      0.016000000000000018,
+      0.01900000000000017
+    ]
+  },
+  "routes": {
+    "plastic_bottle": "L2",
+    "cardboard_box": "L1",
+    "waste_glass": "L3",
+    "takeout_container": "R1",
+    "other_plastic": "R1",
+    "fabric": "R2",
+    "beverage_can": "R3",
+    "plastic_bag": "R1"
+  }
+}

@@ -1,0 +1,30 @@
+[workspace]
+name = "duco-cpu-perception"
+version = "0.1.0"
+channels = ["conda-forge", "robostack-humble"]
+platforms = ["osx-arm64"]
+
+[dependencies]
+python = "3.12.*"
+ros-humble-rclpy = "*"
+ros-humble-rosidl-default-generators = "*"
+ros-humble-sensor-msgs = "*"
+ros-humble-geometry-msgs = "*"
+ros-humble-action-msgs = "*"
+ros-humble-ament-cmake = "*"
+ros-humble-rmw-cyclonedds-cpp = "*"
+colcon-common-extensions = "*"
+cmake = "<4"
+ninja = "*"
+scipy = "*"
+pillow = "*"
+pyserial = "*"
+numpy = ">=2,<2.3"
+
+[pypi-dependencies]
+imageio-ffmpeg = "==0.6.0"
+opencv-python-headless = "==4.11.0.86"
+mujoco = "==3.3.7"
+torch = "==2.8.0"
+torchvision = "==0.23.0"
+timm = "==0.9.16"

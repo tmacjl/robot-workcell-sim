@@ -1,0 +1,178 @@
+{
+  "name": "checked_taught",
+  "duration_s": 67.62,
+  "order": [
+    "plastic_bag",
+    "waste_glass",
+    "beverage_can",
+    "cardboard_box",
+    "other_plastic",
+    "takeout_container",
+    "plastic_bottle",
+    "fabric"
+  ],
+  "wrist_wait_s": 0.06,
+  "bin_wait_s": 1.06,
+  "overlap_s": 22.92,
+  "unexpected_contacts": {},
+  "passed": [
+    "waste_glass",
+    "plastic_bag",
+    "cardboard_box",
+    "beverage_can",
+    "plastic_bottle",
+    "other_plastic",
+    "takeout_container",
+    "fabric"
+  ],
+  "items": {
+    "waste_glass": {
+      "start_z": 0.856757240960541,
+      "two_pad": 275,
+      "lift_m": 0.2375906782619549,
+      "open_still": true,
+      "opened": true,
+      "settled_on_exit": 10,
+      "settled_at_end": 24,
+      "wrist_wait_s": 0.0,
+      "verifier_wait_s": 0.0,
+      "outward_min_x_m": 0.45416244325911964
+    },
+    "plastic_bag": {
+      "start_z": 0.8437293219288302,
+      "two_pad": 279,
+      "lift_m": 0.25417669697514644,
+      "open_still": true,
+      "opened": true,
+      "settled_on_exit": 10,
+      "settled_at_end": 24,
+      "wrist_wait_s": 0.0,
+      "verifier_wait_s": 0.0,
+      "outward_min_x_m": 0.4664811068430858
+    },
+    "cardboard_box": {
+      "start_z": 0.8489793219624394,
+      "two_pad": 267,
+      "lift_m": 0.2482217637745926,
+      "open_still": true,
+      "opened": true,
+      "settled_on_exit": 10,
+      "settled_at_end": 24,
+      "wrist_wait_s": 0.0,
+      "verifier_wait_s": 0.0,
+      "outward_min_x_m": 0.45393700067505577
+    },
+    "beverage_can": {
+      "start_z": 0.8628057644894144,
+      "two_pad": 276,
+      "lift_m": 0.23435050965167903,
+      "open_still": true,
+      "opened": true,
+      "settled_on_exit": 10,
+      "settled_at_end": 24,
+      "wrist_wait_s": 0.04,
+      "verifier_wait_s": 0.0,
+      "outward_min_x_m": 0.4661317331426862
+    },
+    "plastic_bottle": {
+      "start_z": 0.8618395118514688,
+      "two_pad": 309,
+      "lift_m": 0.22934609470508538,
+      "open_still": true,
+      "opened": true,
+      "settled_on_exit": 10,
+      "settled_at_end": 24,
+      "wrist_wait_s": 0.0,
+      "verifier_wait_s": 0.0,
+      "outward_min_x_m": 0.4629483573920423
+    },
+    "other_plastic": {
+      "start_z": 0.8547170339652603,
+      "two_pad": 250,
+      "lift_m": 0.2416871297614609,
+      "open_still": true,
+      "opened": true,
+      "settled_on_exit": 10,
+      "settled_at_end": 10,
+      "wrist_wait_s": 0.02,
+      "verifier_wait_s": 0.0,
+      "outward_min_x_m": 0.46690196837280806
+    },
+    "takeout_container": {
+      "start_z": 0.8469793219624394,
+      "two_pad": 273,
+      "lift_m": 0.24941796571657726,
+      "open_still": true,
+      "opened": true,
+      "settled_on_exit": 10,
+      "settled_at_end": 24,
+      "wrist_wait_s": 0.0,
+      "verifier_wait_s": 1.0600000000000005,
+      "outward_min_x_m": 0.45374549801809494
+    },
+    "fabric": {
+      "start_z": 0.8459793219624394,
+      "two_pad": 350,
+      "lift_m": 0.23060887230770777,
+      "open_still": true,
+      "opened": true,
+      "settled_on_exit": 10,
+      "settled_at_end": 24,
+      "wrist_wait_s": 0.0,
+      "verifier_wait_s": 0.0,
+      "outward_min_x_m": 0.4539766924114882
+    }
+  },
+  "schedule": [
+    {
+      "item": "plastic_bag",
+      "arm": "R",
+      "start_s": 0.08,
+      "end_s": 11.14
+    },
+    {
+      "item": "waste_glass",
+      "arm": "L",
+      "start_s": 7.76,
+      "end_s": 18.76
+    },
+    {
+      "item": "beverage_can",
+      "arm": "R",
+      "start_s": 14.58,
+      "end_s": 25.6
+    },
+    {
+      "item": "cardboard_box",
+      "arm": "L",
+      "start_s": 21.4,
+      "end_s": 31.88
+    },
+    {
+      "item": "other_plastic",
+      "arm": "R",
+      "start_s": 28.48,
+      "end_s": 38.24
+    },
+    {
+      "item": "takeout_container",
+      "arm": "R",
+      "start_s": 38.4,
+      "end_s": 50.1
+    },
+    {
+      "item": "plastic_bottle",
+      "arm": "L",
+      "start_s": 45.6,
+      "end_s": 57.8
+    },
+    {
+      "item": "fabric",
+      "arm": "R",
+      "start_s": 54.54,
+      "end_s": 67.42
+    }
+  ],
+  "unexpected_contacts_500hz": {},
+  "payload_contacts_500hz": {}
+}

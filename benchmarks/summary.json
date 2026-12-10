@@ -1,0 +1,820 @@
+{
+  "计时口径": {
+    "在线": "从第一张用于抓取的 RGB-D 帧到最后一次复检。",
+    "固定场景并行": "保留上一轮的抓姿、双臂出手顺序、夹爪时序及关节限速，同时重新积分两个机器人与自由物体。载物路径才是这次的实验变量。该组没有逐件在线重识别。",
+    "视频": "15 fps，1 秒视频对应 1 秒仿真。在线录像包括开始和结束的展示。"
+  },
+  "camera": {
+    "name": "workcell_rgbd",
+    "sensor_size": [
+      640,
+      480
+    ],
+    "rgb": "rgb8",
+    "depth": "registered optical-axis depth, metres; invalid over 2 m",
+    "panels_parallel": [
+      "external",
+      "current_rgb",
+      "aligned_depth"
+    ],
+    "panels_online": [
+      "external",
+      "current_rgb_and_depth",
+      "last_actual_MobileSAM_observation"
+    ]
+  },
+  "parallel": {
+    "taught": {
+      "sim_s": 67.62,
+      "success": 8,
+      "unexpected_robot_contacts_500Hz": {},
+      "unexpected_carried_payload_contacts_500Hz": {},
+      "parallel_motion_s": 22.92,
+      "fixture": "parallel-eight"
+    },
+    "direct_checked": {
+      "sim_s": 60.62,
+      "success": 8,
+      "unexpected_robot_contacts_500Hz": {},
+      "unexpected_carried_payload_contacts_500Hz": {},
+      "parallel_motion_s": 21.2,
+      "fixture": "parallel-direct"
+    }
+  },
+  "carry_phases": [
+    {
+      "item": "waste_glass",
+      "taught_s": 2.78,
+      "direct_s": 1.34,
+      "taught_tcp_m": 0.8746,
+      "direct_tcp_m": 0.5755
+    },
+    {
+      "item": "plastic_bag",
+      "taught_s": 2.32,
+      "direct_s": 1.42,
+      "taught_tcp_m": 0.7887,
+      "direct_tcp_m": 0.7748
+    },
+    {
+      "item": "cardboard_box",
+      "taught_s": 2.24,
+      "direct_s": 1.28,
+      "taught_tcp_m": 0.6334,
+      "direct_tcp_m": 0.6255
+    },
+    {
+      "item": "beverage_can",
+      "taught_s": 2.78,
+      "direct_s": 1.36,
+      "taught_tcp_m": 0.8753,
+      "direct_tcp_m": 0.5766
+    },
+    {
+      "item": "plastic_bottle",
+      "taught_s": 1.88,
+      "direct_s": 1.34,
+      "taught_tcp_m": 0.5559,
+      "direct_tcp_m": 0.5286
+    },
+    {
+      "item": "other_plastic",
+      "taught_s": 2.1,
+      "direct_s": 1.38,
+      "taught_tcp_m": 0.8187,
+      "direct_tcp_m": 0.8291
+    },
+    {
+      "item": "takeout_container",
+      "taught_s": 2.24,
+      "direct_s": 1.28,
+      "taught_tcp_m": 0.6334,
+      "direct_tcp_m": 0.6256
+    },
+    {
+      "item": "fabric",
+      "taught_s": 1.88,
+      "direct_s": 1.34,
+      "taught_tcp_m": 0.5538,
+      "direct_tcp_m": 0.5265
+    }
+  ],
+  "online": {
+    "taught-reference": {
+      "scene": "mixed_eight",
+      "sim_s": 93.64,
+      "passed": true,
+      "correct": 8,
+      "expected": 8,
+      "observations": 9,
+      "actions": [
+        {
+          "item": "waste_glass",
+          "success": true,
+          "failures": [],
+          "class_bin": "L3",
+          "arrival": {
+            "waste_glass": "L3"
+          },
+          "carry": null,
+          "contacts": {}
+        },
+        {
+          "item": "plastic_bag",
+          "success": true,
+          "failures": [],
+          "class_bin": "R1",
+          "arrival": {
+            "plastic_bag": "R1"
+          },
+          "carry": null,
+          "contacts": {}
+        },
+        {
+          "item": "cardboard_box",
+          "success": true,
+          "failures": [],
+          "class_bin": "L1",
+          "arrival": {
+            "cardboard_box": "L1"
+          },
+          "carry": null,
+          "contacts": {}
+        },
+        {
+          "item": "beverage_can",
+          "success": true,
+          "failures": [],
+          "class_bin": "R3",
+          "arrival": {
+            "beverage_can": "R3"
+          },
+          "carry": null,
+          "contacts": {}
+        },
+        {
+          "item": "plastic_bottle",
+          "success": true,
+          "failures": [],
+          "class_bin": "L2",
+          "arrival": {
+            "plastic_bottle": "L2"
+          },
+          "carry": null,
+          "contacts": {}
+        },
+        {
+          "item": "other_plastic",
+          "success": true,
+          "failures": [],
+          "class_bin": "R1",
+          "arrival": {
+            "other_plastic": "R1"
+          },
+          "carry": null,
+          "contacts": {}
+        },
+        {
+          "item": "takeout_container",
+          "success": true,
+          "failures": [],
+          "class_bin": "R1",
+          "arrival": {
+            "takeout_container": "R1"
+          },
+          "carry": null,
+          "contacts": {}
+        },
+        {
+          "item": "fabric",
+          "success": true,
+          "failures": [],
+          "class_bin": "R2",
+          "arrival": {
+            "fabric": "R2"
+          },
+          "carry": null,
+          "contacts": {}
+        }
+      ]
+    },
+    "final-eight": {
+      "scene": "mixed_eight",
+      "sim_s": 86.72,
+      "passed": true,
+      "correct": 8,
+      "expected": 8,
+      "observations": 9,
+      "actions": [
+        {
+          "item": "waste_glass",
+          "success": true,
+          "failures": [],
+          "class_bin": "L3",
+          "arrival": {
+            "waste_glass": "L3"
+          },
+          "carry": {
+            "used": "direct",
+            "taught_s": 2.7800000000000002,
+            "direct_s": 1.34,
+            "selected_s": 1.34,
+            "compute_wall_s": 0.016730708011891693
+          },
+          "contacts": {}
+        },
+        {
+          "item": "plastic_bag",
+          "success": true,
+          "failures": [],
+          "class_bin": "R1",
+          "arrival": {
+            "plastic_bag": "R1"
+          },
+          "carry": {
+            "used": "blended",
+            "taught_s": 2.32,
+            "direct_s": 1.42,
+            "direct_rejection": "Loaded TCP approaches R1_liner_1_-1",
+            "selected_s": 1.9000000000000001,
+            "compute_wall_s": 0.034187541983556
+          },
+          "contacts": {}
+        },
+        {
+          "item": "cardboard_box",
+          "success": true,
+          "failures": [],
+          "class_bin": "L1",
+          "arrival": {
+            "cardboard_box": "L1"
+          },
+          "carry": {
+            "used": "blended",
+            "taught_s": 2.24,
+            "direct_s": 1.28,
+            "direct_rejection": "Loaded TCP approaches L1_liner_1_-1",
+            "selected_s": 1.8,
+            "compute_wall_s": 0.02748041698941961
+          },
+          "contacts": {}
+        },
+        {
+          "item": "beverage_can",
+          "success": true,
+          "failures": [],
+          "class_bin": "R3",
+          "arrival": {
+            "beverage_can": "R3"
+          },
+          "carry": {
+            "used": "direct",
+            "taught_s": 2.7800000000000002,
+            "direct_s": 1.36,
+            "selected_s": 1.36,
+            "compute_wall_s": 0.029936250008177012
+          },
+          "contacts": {}
+        },
+        {
+          "item": "plastic_bottle",
+          "success": true,
+          "failures": [],
+          "class_bin": "L2",
+          "arrival": {
+            "plastic_bottle": "L2"
+          },
+          "carry": {
+            "used": "direct",
+            "taught_s": 1.8800000000000001,
+            "direct_s": 1.34,
+            "selected_s": 1.34,
+            "compute_wall_s": 0.014334458974190056
+          },
+          "contacts": {}
+        },
+        {
+          "item": "other_plastic",
+          "success": true,
+          "failures": [],
+          "class_bin": "R1",
+          "arrival": {
+            "other_plastic": "R1"
+          },
+          "carry": {
+            "used": "blended",
+            "taught_s": 2.1,
+            "direct_s": 1.3800000000000001,
+            "direct_rejection": "Loaded TCP approaches R2_liner_0_-1",
+            "selected_s": 1.6400000000000001,
+            "compute_wall_s": 0.030352666974067688
+          },
+          "contacts": {}
+        },
+        {
+          "item": "takeout_container",
+          "success": true,
+          "failures": [],
+          "class_bin": "R1",
+          "arrival": {
+            "takeout_container": "R1"
+          },
+          "carry": {
+            "used": "blended",
+            "taught_s": 2.24,
+            "direct_s": 1.28,
+            "direct_rejection": "Loaded TCP approaches R1_liner_1_-1",
+            "selected_s": 1.8,
+            "compute_wall_s": 0.02492983400588855
+          },
+          "contacts": {}
+        },
+        {
+          "item": "fabric",
+          "success": true,
+          "failures": [],
+          "class_bin": "R2",
+          "arrival": {
+            "fabric": "R2"
+          },
+          "carry": {
+            "used": "direct",
+            "taught_s": 1.8800000000000001,
+            "direct_s": 1.34,
+            "selected_s": 1.34,
+            "compute_wall_s": 0.016835582966450602
+          },
+          "contacts": {}
+        }
+      ]
+    },
+    "final-random-a": {
+      "scene": "random",
+      "sim_s": 84.0,
+      "passed": true,
+      "correct": 8,
+      "expected": 8,
+      "observations": 9,
+      "actions": [
+        {
+          "item": "waste_glass",
+          "success": true,
+          "failures": [],
+          "class_bin": "L3",
+          "arrival": {
+            "waste_glass": "L3"
+          },
+          "carry": {
+            "used": "direct",
+            "taught_s": 2.7800000000000002,
+            "direct_s": 1.4000000000000001,
+            "selected_s": 1.4000000000000001,
+            "compute_wall_s": 0.012463417020626366
+          },
+          "contacts": {}
+        },
+        {
+          "item": "beverage_can",
+          "success": true,
+          "failures": [],
+          "class_bin": "R3",
+          "arrival": {
+            "beverage_can": "R3"
+          },
+          "carry": {
+            "used": "direct",
+            "taught_s": 2.56,
+            "direct_s": 1.32,
+            "selected_s": 1.32,
+            "compute_wall_s": 0.010342666995711625
+          },
+          "contacts": {}
+        },
+        {
+          "item": "cardboard_box",
+          "success": true,
+          "failures": [],
+          "class_bin": "L1",
+          "arrival": {
+            "cardboard_box": "L1"
+          },
+          "carry": {
+            "used": "blended",
+            "taught_s": 1.98,
+            "direct_s": 1.28,
+            "direct_rejection": "Loaded TCP approaches L2_liner_1_1",
+            "selected_s": 1.46,
+            "compute_wall_s": 0.016334790969267488
+          },
+          "contacts": {}
+        },
+        {
+          "item": "plastic_bag",
+          "success": true,
+          "failures": [],
+          "class_bin": "R1",
+          "arrival": {
+            "plastic_bag": "R1"
+          },
+          "carry": {
+            "used": "blended",
+            "taught_s": 2.1,
+            "direct_s": 1.28,
+            "direct_rejection": "Loaded TCP approaches R2_liner_1_1",
+            "selected_s": 1.6,
+            "compute_wall_s": 0.01677287498023361
+          },
+          "contacts": {}
+        },
+        {
+          "item": "plastic_bottle",
+          "success": true,
+          "failures": [],
+          "class_bin": "L2",
+          "arrival": {
+            "plastic_bottle": "L2"
+          },
+          "carry": {
+            "used": "direct",
+            "taught_s": 1.8800000000000001,
+            "direct_s": 1.32,
+            "selected_s": 1.32,
+            "compute_wall_s": 0.00986225000815466
+          },
+          "contacts": {}
+        },
+        {
+          "item": "other_plastic",
+          "success": true,
+          "failures": [],
+          "class_bin": "R1",
+          "arrival": {
+            "other_plastic": "R1"
+          },
+          "carry": {
+            "used": "blended",
+            "taught_s": 2.14,
+            "direct_s": 1.42,
+            "direct_rejection": "Loaded TCP approaches R1_liner_1_-1",
+            "selected_s": 1.84,
+            "compute_wall_s": 0.021788167010527104
+          },
+          "contacts": {}
+        },
+        {
+          "item": "takeout_container",
+          "success": true,
+          "failures": [],
+          "class_bin": "R1",
+          "arrival": {
+            "takeout_container": "R1"
+          },
+          "carry": {
+            "used": "direct",
+            "taught_s": 2.2,
+            "direct_s": 1.54,
+            "selected_s": 1.54,
+            "compute_wall_s": 0.01312008296372369
+          },
+          "contacts": {}
+        },
+        {
+          "item": "fabric",
+          "success": true,
+          "failures": [],
+          "class_bin": "R2",
+          "arrival": {
+            "fabric": "R2"
+          },
+          "carry": {
+            "used": "direct",
+            "taught_s": 2.2600000000000002,
+            "direct_s": 1.36,
+            "selected_s": 1.36,
+            "compute_wall_s": 0.00973720900947228
+          },
+          "contacts": {}
+        }
+      ]
+    },
+    "final-random-b": {
+      "scene": "random",
+      "sim_s": 85.6,
+      "passed": true,
+      "correct": 8,
+      "expected": 8,
+      "observations": 9,
+      "actions": [
+        {
+          "item": "plastic_bottle",
+          "success": true,
+          "failures": [],
+          "class_bin": "L2",
+          "arrival": {
+            "plastic_bottle": "L2"
+          },
+          "carry": {
+            "used": "direct",
+            "taught_s": 2.2600000000000002,
+            "direct_s": 1.36,
+            "selected_s": 1.36,
+            "compute_wall_s": 0.016457582998555154
+          },
+          "contacts": {}
+        },
+        {
+          "item": "plastic_bag",
+          "success": true,
+          "failures": [],
+          "class_bin": "R1",
+          "arrival": {
+            "plastic_bag": "R1"
+          },
+          "carry": {
+            "used": "blended",
+            "taught_s": 2.2800000000000002,
+            "direct_s": 1.32,
+            "direct_rejection": "Loaded TCP approaches R2_liner_1_1",
+            "selected_s": 1.84,
+            "compute_wall_s": 0.03360658301971853
+          },
+          "contacts": {}
+        },
+        {
+          "item": "waste_glass",
+          "success": true,
+          "failures": [],
+          "class_bin": "L3",
+          "arrival": {
+            "waste_glass": "L3"
+          },
+          "carry": {
+            "used": "direct",
+            "taught_s": 2.7800000000000002,
+            "direct_s": 1.4000000000000001,
+            "selected_s": 1.4000000000000001,
+            "compute_wall_s": 0.017316084005869925
+          },
+          "contacts": {}
+        },
+        {
+          "item": "beverage_can",
+          "success": true,
+          "failures": [],
+          "class_bin": "R3",
+          "arrival": {
+            "beverage_can": "R3"
+          },
+          "carry": {
+            "used": "direct",
+            "taught_s": 2.58,
+            "direct_s": 1.54,
+            "selected_s": 1.54,
+            "compute_wall_s": 0.02321187499910593
+          },
+          "contacts": {}
+        },
+        {
+          "item": "cardboard_box",
+          "success": true,
+          "failures": [],
+          "class_bin": "L1",
+          "arrival": {
+            "cardboard_box": "L1"
+          },
+          "carry": {
+            "used": "direct",
+            "taught_s": 1.9000000000000001,
+            "direct_s": 1.32,
+            "selected_s": 1.32,
+            "compute_wall_s": 0.019453792017884552
+          },
+          "contacts": {}
+        },
+        {
+          "item": "takeout_container",
+          "success": true,
+          "failures": [],
+          "class_bin": "R1",
+          "arrival": {
+            "takeout_container": "R1"
+          },
+          "carry": {
+            "used": "blended",
+            "taught_s": 2.12,
+            "direct_s": 1.4000000000000001,
+            "direct_rejection": "Loaded TCP approaches R2_liner_0_-1",
+            "selected_s": 1.68,
+            "compute_wall_s": 0.03646874998230487
+          },
+          "contacts": {}
+        },
+        {
+          "item": "fabric",
+          "success": true,
+          "failures": [],
+          "class_bin": "R2",
+          "arrival": {
+            "fabric": "R2"
+          },
+          "carry": {
+            "used": "direct",
+            "taught_s": 1.82,
+            "direct_s": 1.2,
+            "selected_s": 1.2,
+            "compute_wall_s": 0.019292999990284443
+          },
+          "contacts": {}
+        },
+        {
+          "item": "other_plastic",
+          "success": true,
+          "failures": [],
+          "class_bin": "R1",
+          "arrival": {
+            "other_plastic": "R1"
+          },
+          "carry": {
+            "used": "direct",
+            "taught_s": 1.96,
+            "direct_s": 1.36,
+            "selected_s": 1.36,
+            "compute_wall_s": 0.023940332990605384
+          },
+          "contacts": {}
+        }
+      ]
+    },
+    "final-tray": {
+      "scene": "moving_tray",
+      "sim_s": 17.16,
+      "passed": false,
+      "correct": 1,
+      "expected": 1,
+      "observations": 3,
+      "actions": [
+        {
+          "item": "beverage_can",
+          "success": false,
+          "failures": [
+            "no_stable_two_pad_contact",
+            "insufficient_lift",
+            "no_new_stable_arrival"
+          ],
+          "class_bin": "R3",
+          "arrival": {},
+          "carry": null,
+          "contacts": {}
+        },
+        {
+          "item": "beverage_can",
+          "success": true,
+          "failures": [],
+          "class_bin": "R3",
+          "arrival": {
+            "beverage_can": "R3"
+          },
+          "carry": {
+            "used": "direct",
+            "taught_s": 2.48,
+            "direct_s": 1.18,
+            "selected_s": 1.18,
+            "compute_wall_s": 0.00849775003734976
+          },
+          "contacts": {}
+        }
+      ]
+    },
+    "final-clearance": {
+      "scene": "jaw_clearance",
+      "sim_s": 21.4,
+      "passed": false,
+      "correct": 2,
+      "expected": 3,
+      "observations": 3,
+      "actions": [
+        {
+          "item": "cardboard_box",
+          "success": false,
+          "failures": [
+            "unexpected_contact"
+          ],
+          "class_bin": "L1",
+          "arrival": {
+            "cardboard_box": "L1"
+          },
+          "carry": {
+            "used": "blended",
+            "taught_s": 1.96,
+            "direct_s": 1.28,
+            "direct_rejection": "Loaded TCP approaches L2_liner_1_1",
+            "selected_s": 1.56,
+            "compute_wall_s": 0.02131545904558152
+          },
+          "contacts": {
+            "L_pos_pad/beverage_can_solid": 48,
+            "L_neg_pad/other_plastic_solid": 40
+          }
+        },
+        {
+          "item": "other_plastic",
+          "success": true,
+          "failures": [],
+          "class_bin": "R1",
+          "arrival": {
+            "other_plastic": "R1"
+          },
+          "carry": {
+            "used": "blended",
+            "taught_s": 2.24,
+            "direct_s": 1.58,
+            "direct_rejection": "Loaded TCP approaches R2_liner_0_-1",
+            "selected_s": 1.82,
+            "compute_wall_s": 0.02099745796294883
+          },
+          "contacts": {}
+        }
+      ]
+    }
+  },
+  "video_checks": {
+    "67.62_s": {
+      "frames": 1015,
+      "fps": 15,
+      "simulation_s": 67.62,
+      "duration_s": 67.666667,
+      "camera": "workcell_rgbd",
+      "columns": [
+        "simulation_s",
+        "overview_mae",
+        "sensor_rgb_mae",
+        "sensor_depth_mae"
+      ],
+      "decoded_frame_comparisons": [
+        [
+          0.0,
+          1.5131515267733215,
+          1.8325366169917452,
+          3.419039694280079
+        ],
+        [
+          8.540000000000001,
+          1.5751527229892615,
+          1.8767589396595807,
+          3.508762738330046
+        ],
+        [
+          33.8,
+          1.4585696088099935,
+          1.8534635473738037,
+          3.3630937705456936
+        ],
+        [
+          67.6,
+          1.437397271531887,
+          1.756457054934619,
+          3.2880608974358974
+        ]
+      ]
+    },
+    "60.62_s": {
+      "frames": 910,
+      "fps": 15,
+      "simulation_s": 60.620000000000005,
+      "duration_s": 60.666667,
+      "camera": "workcell_rgbd",
+      "columns": [
+        "simulation_s",
+        "overview_mae",
+        "sensor_rgb_mae",
+        "sensor_depth_mae"
+      ],
+      "decoded_frame_comparisons": [
+        [
+          0.0,
+          1.5131515267733215,
+          1.8325366169917452,
+          3.419039694280079
+        ],
+        [
+          8.540000000000001,
+          1.5601771951932208,
+          1.989115348089707,
+          3.4024593195266273
+        ],
+        [
+          30.34,
+          1.491353687267149,
+          1.776660320330192,
+          3.3978468113083498
+        ],
+        [
+          60.6,
+          1.4901700270290015,
+          1.7851068832639345,
+          3.376171104536489
+        ]
+      ]
+    }
+  }
+}

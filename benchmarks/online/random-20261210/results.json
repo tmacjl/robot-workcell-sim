@@ -1,0 +1,2272 @@
+{
+  "model": "MobileSAM TinyViT",
+  "grasp_estimator": "RGB-D parallel-jaw geometry",
+  "ros_action": "/perception/compute_grasps",
+  "ros_topic": "/perception/rgbd",
+  "random_seed": 20261210,
+  "trials": [
+    {
+      "scene": "random",
+      "fixture_model": "standard",
+      "renderer": "Apple Software Renderer",
+      "observations": [
+        {
+          "observation_id": "sim-26b4ce02bf7846aca2d23a635fd082f7-1",
+          "requested_class_ids": [],
+          "capture_sim_s": 0.8400000000000006,
+          "mask_instances": [
+            {
+              "class_id": "cardboard_box",
+              "grasp_count": 5
+            },
+            {
+              "class_id": "other_plastic",
+              "grasp_count": 4
+            },
+            {
+              "class_id": "beverage_can",
+              "grasp_count": 4
+            },
+            {
+              "class_id": "waste_glass",
+              "grasp_count": 4
+            },
+            {
+              "class_id": "fabric",
+              "grasp_count": 3
+            },
+            {
+              "class_id": "takeout_container",
+              "grasp_count": 5
+            },
+            {
+              "class_id": "plastic_bag",
+              "grasp_count": 4
+            },
+            {
+              "class_id": "plastic_bottle",
+              "grasp_count": 4
+            }
+          ],
+          "detected": [
+            "beverage_can",
+            "cardboard_box",
+            "fabric",
+            "other_plastic",
+            "plastic_bag",
+            "plastic_bottle",
+            "takeout_container",
+            "waste_glass"
+          ],
+          "candidate_count": 33,
+          "timings": {
+            "point_cloud_s": 0.04461483302293345,
+            "segmentation_s": 1.796044750022702,
+            "classify_and_grasp_s": 0.16813279199413955,
+            "perception_s": 2.008792375039775,
+            "observation_wall_s": 3.0023346670204774,
+            "path_check_wall_s": 0.04162766702938825,
+            "plan_wall_s": 0.05561570799909532,
+            "ik_wall_s": 0.0030444610747508705,
+            "ik_calls": 28
+          },
+          "rejected": []
+        },
+        {
+          "observation_id": "sim-26b4ce02bf7846aca2d23a635fd082f7-3",
+          "requested_class_ids": [],
+          "capture_sim_s": 10.160000000000062,
+          "mask_instances": [
+            {
+              "class_id": "cardboard_box",
+              "grasp_count": 5
+            },
+            {
+              "class_id": "other_plastic",
+              "grasp_count": 4
+            },
+            {
+              "class_id": "beverage_can",
+              "grasp_count": 4
+            },
+            {
+              "class_id": "waste_glass",
+              "grasp_count": 4
+            },
+            {
+              "class_id": "fabric",
+              "grasp_count": 3
+            },
+            {
+              "class_id": "takeout_container",
+              "grasp_count": 5
+            },
+            {
+              "class_id": "plastic_bag",
+              "grasp_count": 4
+            }
+          ],
+          "detected": [
+            "beverage_can",
+            "cardboard_box",
+            "fabric",
+            "other_plastic",
+            "plastic_bag",
+            "takeout_container",
+            "waste_glass"
+          ],
+          "candidate_count": 29,
+          "timings": {
+            "point_cloud_s": 0.03404762496938929,
+            "segmentation_s": 1.668653417029418,
+            "classify_and_grasp_s": 0.034320208011195064,
+            "perception_s": 1.7370212500100024,
+            "observation_wall_s": 2.6277040829882026,
+            "path_check_wall_s": 0.05442470801062882,
+            "plan_wall_s": 0.0763247919967398,
+            "ik_wall_s": 0.004602752800565213,
+            "ik_calls": 32
+          },
+          "rejected": []
+        },
+        {
+          "observation_id": "sim-26b4ce02bf7846aca2d23a635fd082f7-5",
+          "requested_class_ids": [],
+          "capture_sim_s": 20.299999999999628,
+          "mask_instances": [
+            {
+              "class_id": "cardboard_box",
+              "grasp_count": 5
+            },
+            {
+              "class_id": "other_plastic",
+              "grasp_count": 4
+            },
+            {
+              "class_id": "beverage_can",
+              "grasp_count": 4
+            },
+            {
+              "class_id": "waste_glass",
+              "grasp_count": 4
+            },
+            {
+              "class_id": "fabric",
+              "grasp_count": 3
+            },
+            {
+              "class_id": "takeout_container",
+              "grasp_count": 5
+            }
+          ],
+          "detected": [
+            "beverage_can",
+            "cardboard_box",
+            "fabric",
+            "other_plastic",
+            "takeout_container",
+            "waste_glass"
+          ],
+          "candidate_count": 25,
+          "timings": {
+            "point_cloud_s": 0.04070537502411753,
+            "segmentation_s": 1.6517912920098752,
+            "classify_and_grasp_s": 0.029497540963348,
+            "perception_s": 1.7219942079973407,
+            "observation_wall_s": 2.8376889170031063,
+            "path_check_wall_s": 0.06361691595520824,
+            "plan_wall_s": 0.0792526250006631,
+            "ik_wall_s": 0.004631500982213765,
+            "ik_calls": 30
+          },
+          "rejected": []
+        },
+        {
+          "observation_id": "sim-26b4ce02bf7846aca2d23a635fd082f7-7",
+          "requested_class_ids": [],
+          "capture_sim_s": 31.079999999993653,
+          "mask_instances": [
+            {
+              "class_id": "cardboard_box",
+              "grasp_count": 5
+            },
+            {
+              "class_id": "other_plastic",
+              "grasp_count": 4
+            },
+            {
+              "class_id": "beverage_can",
+              "grasp_count": 4
+            },
+            {
+              "class_id": "fabric",
+              "grasp_count": 3
+            },
+            {
+              "class_id": "takeout_container",
+              "grasp_count": 5
+            }
+          ],
+          "detected": [
+            "beverage_can",
+            "cardboard_box",
+            "fabric",
+            "other_plastic",
+            "takeout_container"
+          ],
+          "candidate_count": 21,
+          "timings": {
+            "point_cloud_s": 0.032336957985535264,
+            "segmentation_s": 1.3724964169668965,
+            "classify_and_grasp_s": 0.026181791035924107,
+            "perception_s": 1.4310151659883559,
+            "observation_wall_s": 2.3430934579810128,
+            "path_check_wall_s": 0.07275137497344986,
+            "plan_wall_s": 0.09424329199828207,
+            "ik_wall_s": 0.005611080792732537,
+            "ik_calls": 30
+          },
+          "rejected": []
+        },
+        {
+          "observation_id": "sim-26b4ce02bf7846aca2d23a635fd082f7-9",
+          "requested_class_ids": [],
+          "capture_sim_s": 41.92000000000527,
+          "mask_instances": [
+            {
+              "class_id": "cardboard_box",
+              "grasp_count": 5
+            },
+            {
+              "class_id": "other_plastic",
+              "grasp_count": 4
+            },
+            {
+              "class_id": "fabric",
+              "grasp_count": 3
+            },
+            {
+              "class_id": "takeout_container",
+              "grasp_count": 5
+            }
+          ],
+          "detected": [
+            "cardboard_box",
+            "fabric",
+            "other_plastic",
+            "takeout_container"
+          ],
+          "candidate_count": 17,
+          "timings": {
+            "point_cloud_s": 0.25442437501624227,
+            "segmentation_s": 1.1552564579760656,
+            "classify_and_grasp_s": 0.018797375028952956,
+            "perception_s": 1.4284782080212608,
+            "observation_wall_s": 2.6743284999975003,
+            "path_check_wall_s": 0.08427654195111245,
+            "plan_wall_s": 0.13567595795029774,
+            "ik_wall_s": 0.01789520791498944,
+            "ik_calls": 122
+          },
+          "rejected": [
+            {
+              "arm": "left",
+              "mode": "joint",
+              "class_id": "cardboard_box",
+              "candidate_id": 1,
+              "reason": "transfer_above_pick: L_palm contacts L_link_2_shell"
+            },
+            {
+              "arm": "left",
+              "mode": "joint",
+              "class_id": "cardboard_box",
+              "candidate_id": 5,
+              "reason": "transfer_above_pick: L_palm contacts L_link_2_shell"
+            },
+            {
+              "arm": "left",
+              "mode": "joint",
+              "class_id": "cardboard_box",
+              "candidate_id": 2,
+              "reason": "transfer_above_pick: L_palm contacts L_link_2_shell"
+            }
+          ]
+        },
+        {
+          "observation_id": "sim-26b4ce02bf7846aca2d23a635fd082f7-11",
+          "requested_class_ids": [],
+          "capture_sim_s": 54.78000000002098,
+          "mask_instances": [
+            {
+              "class_id": "other_plastic",
+              "grasp_count": 4
+            },
+            {
+              "class_id": "fabric",
+              "grasp_count": 3
+            },
+            {
+              "class_id": "takeout_container",
+              "grasp_count": 5
+            }
+          ],
+          "detected": [
+            "fabric",
+            "other_plastic",
+            "takeout_container"
+          ],
+          "candidate_count": 12,
+          "timings": {
+            "point_cloud_s": 0.03322804201161489,
+            "segmentation_s": 0.8189675419707783,
+            "classify_and_grasp_s": 0.01431095803854987,
+            "perception_s": 0.866506542020943,
+            "observation_wall_s": 1.9617350840126164,
+            "path_check_wall_s": 0.04571658297209069,
+            "plan_wall_s": 0.06989516702014953,
+            "ik_wall_s": 0.008823541982565075,
+            "ik_calls": 60
+          },
+          "rejected": [
+            {
+              "arm": "right",
+              "mode": "joint",
+              "class_id": "other_plastic",
+              "candidate_id": 4,
+              "reason": "transfer_above_pick: R_palm contacts R_link_2_shell"
+            }
+          ]
+        },
+        {
+          "observation_id": "sim-26b4ce02bf7846aca2d23a635fd082f7-13",
+          "requested_class_ids": [],
+          "capture_sim_s": 64.6200000000308,
+          "mask_instances": [
+            {
+              "class_id": "other_plastic",
+              "grasp_count": 4
+            },
+            {
+              "class_id": "fabric",
+              "grasp_count": 3
+            }
+          ],
+          "detected": [
+            "fabric",
+            "other_plastic"
+          ],
+          "candidate_count": 7,
+          "timings": {
+            "point_cloud_s": 0.03778516699094325,
+            "segmentation_s": 0.8269561249762774,
+            "classify_and_grasp_s": 0.009678791044279933,
+            "perception_s": 0.8744200830115005,
+            "observation_wall_s": 2.0629205419681966,
+            "path_check_wall_s": 0.04609958396758884,
+            "plan_wall_s": 0.07016191596630961,
+            "ik_wall_s": 0.00920154497725889,
+            "ik_calls": 62
+          },
+          "rejected": [
+            {
+              "arm": "right",
+              "mode": "joint",
+              "class_id": "other_plastic",
+              "candidate_id": 4,
+              "reason": "transfer_above_pick: R_palm contacts R_link_2_shell"
+            }
+          ]
+        },
+        {
+          "observation_id": "sim-26b4ce02bf7846aca2d23a635fd082f7-15",
+          "requested_class_ids": [],
+          "capture_sim_s": 73.90000000000917,
+          "mask_instances": [
+            {
+              "class_id": "other_plastic",
+              "grasp_count": 4
+            }
+          ],
+          "detected": [
+            "other_plastic"
+          ],
+          "candidate_count": 4,
+          "timings": {
+            "point_cloud_s": 0.04007695900509134,
+            "segmentation_s": 0.8649209159775637,
+            "classify_and_grasp_s": 0.005788874987047166,
+            "perception_s": 0.9107867499697022,
+            "observation_wall_s": 2.1755229589762166,
+            "path_check_wall_s": 0.07925491704372689,
+            "plan_wall_s": 0.11742295901058242,
+            "ik_wall_s": 0.013884624175261706,
+            "ik_calls": 90
+          },
+          "rejected": [
+            {
+              "arm": "right",
+              "mode": "joint",
+              "class_id": "other_plastic",
+              "candidate_id": 4,
+              "reason": "transfer_above_pick: R_palm contacts R_link_2_shell"
+            },
+            {
+              "arm": "right",
+              "mode": "joint",
+              "class_id": "other_plastic",
+              "candidate_id": 1,
+              "reason": "transfer_above_pick: R_palm contacts R_link_2_shell"
+            }
+          ]
+        },
+        {
+          "observation_id": "sim-26b4ce02bf7846aca2d23a635fd082f7-17",
+          "requested_class_ids": [],
+          "capture_sim_s": 86.43999999997995,
+          "mask_instances": [],
+          "detected": [],
+          "candidate_count": 0,
+          "timings": {
+            "point_cloud_s": 0.043098082998767495,
+            "segmentation_s": 0.0025670420145615935,
+            "classify_and_grasp_s": 6.170797860249877e-05,
+            "perception_s": 0.04572683299193159,
+            "observation_wall_s": 2.2308229580521584
+          },
+          "rejected": []
+        }
+      ],
+      "actions": [
+        {
+          "observation_id": "sim-26b4ce02bf7846aca2d23a635fd082f7-1",
+          "prediction": "plastic_bottle",
+          "destination": "L2",
+          "start_sim_s": 0.9200000000000007,
+          "end_sim_s": 10.080000000000036,
+          "execute_wall_s": 0.33744999999180436,
+          "referee_target_at_capture_m": [
+            -0.17098152151128768,
+            -0.294625361481884,
+            0.861841142641485
+          ],
+          "candidate_id": 4,
+          "backend": "mobilesam_rgbd_jaws_cpu_v1",
+          "transfer_motion": "joint",
+          "camera_grasp": {
+            "board_lift_m": 0.0,
+            "candidate_id": 4,
+            "score": 0.9230894356305913,
+            "width_m": 0.05146966489954513,
+            "depth_m": 0.0,
+            "T_camera_grasp": [
+              [
+                -5.551115123125783e-17,
+                0.0016728726854990106,
+                -0.9999986007475102,
+                -0.17092178761959076
+              ],
+              [
+                0.38100529689619345,
+                0.9245715610372269,
+                0.0015466926744618914,
+                0.2025622640949545
+              ],
+              [
+                0.9245728547480959,
+                -0.38100476377358306,
+                -0.0006373733542081594,
+                0.8443723455846226
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          },
+          "actual_arrivals": {
+            "plastic_bottle": "L2"
+          },
+          "physics": {
+            "bin": "L2",
+            "settled_inside": true,
+            "support": "floor",
+            "two_pad_contact_samples": 182,
+            "lift_m": 0.22749681686669965,
+            "unexpected_contacts": 0,
+            "contact_pairs": {},
+            "checkpoints": {
+              "before_close_on_target": {
+                "sim_s": 3.3399999999998538,
+                "target_xyz_m": [
+                  -0.17097909080025742,
+                  -0.29461596417727254,
+                  0.86183449224562
+                ],
+                "tcp_xyz_m": [
+                  -0.1709935216435325,
+                  -0.29488392002550473,
+                  0.8732995184016563
+                ],
+                "finger_positions_m": [
+                  0.060001335112382724,
+                  0.05999891913271926
+                ],
+                "finger_velocities_m_s": [
+                  -2.9149368007530382e-05,
+                  0.0002725281718170572
+                ],
+                "both_pads": [],
+                "either_pad": []
+              },
+              "after_close_on_target": {
+                "sim_s": 5.09999999999966,
+                "target_xyz_m": [
+                  -0.17101361030647744,
+                  -0.2968877251344691,
+                  0.8620178883985878
+                ],
+                "tcp_xyz_m": [
+                  -0.17092317447671698,
+                  -0.29559290145277667,
+                  0.8721609594539743
+                ],
+                "finger_positions_m": [
+                  0.022935785126921,
+                  0.025551588492952866
+                ],
+                "finger_velocities_m_s": [
+                  -0.004753924517540585,
+                  0.0021884647437967527
+                ],
+                "both_pads": [
+                  "plastic_bottle"
+                ],
+                "either_pad": [
+                  "plastic_bottle"
+                ]
+              },
+              "after_lift": {
+                "sim_s": 5.939999999999568,
+                "target_xyz_m": [
+                  -0.17098822873585312,
+                  -0.29852642521379374,
+                  1.0878140933067677
+                ],
+                "tcp_xyz_m": [
+                  -0.17092257712008585,
+                  -0.2958045888276668,
+                  1.0981980900528059
+                ],
+                "finger_positions_m": [
+                  0.02152788473813841,
+                  0.026945810891907482
+                ],
+                "finger_velocities_m_s": [
+                  -0.0027152858214808603,
+                  0.0010689836497239308
+                ],
+                "both_pads": [
+                  "plastic_bottle"
+                ],
+                "either_pad": [
+                  "plastic_bottle"
+                ]
+              },
+              "before_release": {
+                "sim_s": 7.419999999999405,
+                "target_xyz_m": [
+                  -0.6552272049703519,
+                  -0.12534666918871784,
+                  0.8538454918888827
+                ],
+                "tcp_xyz_m": [
+                  -0.6401350167347923,
+                  -0.12461171495482767,
+                  0.8650825119985461
+                ],
+                "finger_positions_m": [
+                  0.03933154651398166,
+                  0.009155669910152866
+                ],
+                "finger_velocities_m_s": [
+                  -0.001197349305856145,
+                  0.00255107001131597
+                ],
+                "both_pads": [
+                  "plastic_bottle"
+                ],
+                "either_pad": [
+                  "plastic_bottle"
+                ]
+              },
+              "after_release": {
+                "sim_s": 8.979999999999668,
+                "target_xyz_m": [
+                  -0.6383940494932293,
+                  -0.12533332911976028,
+                  0.5818447762098601
+                ],
+                "tcp_xyz_m": [
+                  -0.6399427922414119,
+                  -0.12485356072359975,
+                  0.8651439670696983
+                ],
+                "finger_positions_m": [
+                  0.06000000132407842,
+                  0.06000000132407891
+                ],
+                "finger_velocities_m_s": [
+                  -6.355764736655688e-09,
+                  -6.355747309716248e-09
+                ],
+                "both_pads": [],
+                "either_pad": []
+              }
+            },
+            "first_contacts": [],
+            "stages_sim_s": {
+              "home": 0.020000000000000018,
+              "open_before_pick": 0.20000000000000007,
+              "transfer_above_pick": 1.3399999999999477,
+              "grasp": 0.8599999999999053,
+              "close_on_target": 1.7599999999998066,
+              "lift": 0.8399999999999075,
+              "place": 1.3599999999998502,
+              "release": 1.6800000000002502,
+              "confirm_release": 0.0,
+              "return_home": 0.9000000000003006,
+              "verify_settled": 0.2000000000000668
+            },
+            "post_close_route": "place",
+            "empty_return_rejection": null,
+            "empty_return_plan_wall_s": 0.0,
+            "release_settled": true,
+            "carry_route": {
+              "used": "direct",
+              "taught_s": 2.2600000000000002,
+              "direct_s": 1.36,
+              "selected_s": 1.36,
+              "compute_wall_s": 0.016457582998555154
+            },
+            "success": true
+          },
+          "verified_success": true,
+          "failure_reasons": []
+        },
+        {
+          "observation_id": "sim-26b4ce02bf7846aca2d23a635fd082f7-3",
+          "prediction": "plastic_bag",
+          "destination": "R1",
+          "start_sim_s": 10.240000000000089,
+          "end_sim_s": 20.219999999999672,
+          "execute_wall_s": 0.5086310419719666,
+          "referee_target_at_capture_m": [
+            0.17605890085337933,
+            -0.26259204035346734,
+            0.8437293220034328
+          ],
+          "candidate_id": 1,
+          "backend": "mobilesam_rgbd_jaws_cpu_v1",
+          "transfer_motion": "joint",
+          "camera_grasp": {
+            "board_lift_m": 0.0,
+            "candidate_id": 1,
+            "score": 0.913469641952027,
+            "width_m": 0.05886950619074846,
+            "depth_m": 0.0,
+            "T_camera_grasp": [
+              [
+                0.0,
+                -0.07346733621048035,
+                -0.9972976238366038,
+                0.17421147227287292
+              ],
+              [
+                0.38100529689619334,
+                0.9220743111041015,
+                -0.067925904770862,
+                0.18284097782607875
+              ],
+              [
+                0.9245728547480958,
+                -0.3799756772637334,
+                0.027991444245046515,
+                0.8825332070618906
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          },
+          "actual_arrivals": {
+            "plastic_bag": "R1"
+          },
+          "physics": {
+            "bin": "R1",
+            "settled_inside": true,
+            "support": "floor",
+            "two_pad_contact_samples": 227,
+            "lift_m": 0.25540049726717085,
+            "unexpected_contacts": 0,
+            "contact_pairs": {},
+            "checkpoints": {
+              "before_close_on_target": {
+                "sim_s": 12.720000000000917,
+                "target_xyz_m": [
+                  0.17605890085337933,
+                  -0.26259204035346734,
+                  0.8437293220034328
+                ],
+                "tcp_xyz_m": [
+                  0.17429673909114368,
+                  -0.2621778146969901,
+                  0.8455524062237227
+                ],
+                "finger_positions_m": [
+                  0.06000127913238017,
+                  0.05999854972131275
+                ],
+                "finger_velocities_m_s": [
+                  -3.025353597475287e-05,
+                  0.0001991617924950917
+                ],
+                "both_pads": [],
+                "either_pad": []
+              },
+              "after_close_on_target": {
+                "sim_s": 14.480000000001505,
+                "target_xyz_m": [
+                  0.17622069869879725,
+                  -0.2629804262151834,
+                  0.8437317613252437
+                ],
+                "tcp_xyz_m": [
+                  0.17421132429232988,
+                  -0.26279177366121664,
+                  0.8443645379202969
+                ],
+                "finger_positions_m": [
+                  0.026735123838792143,
+                  0.02681599807820786
+                ],
+                "finger_velocities_m_s": [
+                  1.567566344756791e-05,
+                  -1.5678791257708522e-05
+                ],
+                "both_pads": [
+                  "plastic_bag"
+                ],
+                "either_pad": [
+                  "plastic_bag"
+                ]
+              },
+              "after_lift": {
+                "sim_s": 15.400000000001812,
+                "target_xyz_m": [
+                  0.17619862476294748,
+                  -0.2633713134905758,
+                  1.0973889391362783
+                ],
+                "tcp_xyz_m": [
+                  0.17420693548052477,
+                  -0.2630083896556887,
+                  1.0980802945357293
+                ],
+                "finger_positions_m": [
+                  0.02656449009258024,
+                  0.02698671160087979
+                ],
+                "finger_velocities_m_s": [
+                  -0.0008702867088698958,
+                  0.0008702318977284509
+                ],
+                "both_pads": [
+                  "plastic_bag"
+                ],
+                "either_pad": [
+                  "plastic_bag"
+                ]
+              },
+              "before_release": {
+                "sim_s": 17.50000000000118,
+                "target_xyz_m": [
+                  0.6572745291851422,
+                  0.13180902436171382,
+                  0.863023934884847
+                ],
+                "tcp_xyz_m": [
+                  0.6398497496084419,
+                  0.13509916624287194,
+                  0.8650873053091723
+                ],
+                "finger_positions_m": [
+                  0.04419255395907068,
+                  0.00935864712235774
+                ],
+                "finger_velocities_m_s": [
+                  -0.00441505267872837,
+                  0.004406979053507223
+                ],
+                "both_pads": [
+                  "plastic_bag"
+                ],
+                "either_pad": [
+                  "plastic_bag"
+                ]
+              },
+              "after_release": {
+                "sim_s": 19.060000000000315,
+                "target_xyz_m": [
+                  0.6398082525257761,
+                  0.13188338313074432,
+                  0.5637293220031135
+                ],
+                "tcp_xyz_m": [
+                  0.6398525204196724,
+                  0.13509085391617112,
+                  0.8650948071166443
+                ],
+                "finger_positions_m": [
+                  0.060000001324078636,
+                  0.06000000132407861
+                ],
+                "finger_velocities_m_s": [
+                  -6.3557576012512484e-09,
+                  -6.355753202359104e-09
+                ],
+                "both_pads": [],
+                "either_pad": []
+              }
+            },
+            "first_contacts": [],
+            "stages_sim_s": {
+              "home": 0.02000000000000668,
+              "open_before_pick": 0.2000000000000668,
+              "transfer_above_pick": 1.3200000000004408,
+              "grasp": 0.9400000000003139,
+              "close_on_target": 1.7600000000005878,
+              "lift": 0.9200000000003072,
+              "place": 1.8399999999995114,
+              "release": 1.8199999999989913,
+              "confirm_release": 0.0,
+              "return_home": 0.959999999999468,
+              "verify_settled": 0.19999999999988916
+            },
+            "post_close_route": "place",
+            "empty_return_rejection": null,
+            "empty_return_plan_wall_s": 0.0,
+            "release_settled": true,
+            "carry_route": {
+              "used": "blended",
+              "taught_s": 2.2800000000000002,
+              "direct_s": 1.32,
+              "direct_rejection": "Loaded TCP approaches R2_liner_1_1",
+              "selected_s": 1.84,
+              "compute_wall_s": 0.03360658301971853
+            },
+            "success": true
+          },
+          "verified_success": true,
+          "failure_reasons": []
+        },
+        {
+          "observation_id": "sim-26b4ce02bf7846aca2d23a635fd082f7-5",
+          "prediction": "waste_glass",
+          "destination": "L3",
+          "start_sim_s": 20.379999999999583,
+          "end_sim_s": 30.999999999993697,
+          "execute_wall_s": 0.43919183302205056,
+          "referee_target_at_capture_m": [
+            -0.18198740464351326,
+            -0.0643910091986588,
+            0.8567572164380077
+          ],
+          "candidate_id": 4,
+          "backend": "mobilesam_rgbd_jaws_cpu_v1",
+          "transfer_motion": "joint",
+          "camera_grasp": {
+            "board_lift_m": 0.0,
+            "candidate_id": 4,
+            "score": 0.9155676384120276,
+            "width_m": 0.05725566275997877,
+            "depth_m": 0.0,
+            "T_camera_grasp": [
+              [
+                -5.551115123125783e-17,
+                0.0016728726854990106,
+                -0.9999986007475102,
+                -0.1822090744972229
+              ],
+              [
+                0.38100529689619345,
+                0.9245715610372269,
+                0.0015466926744618914,
+                -0.005861720222286989
+              ],
+              [
+                0.9245728547480959,
+                -0.38100476377358306,
+                -0.0006373733542081594,
+                0.9438380505699415
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          },
+          "actual_arrivals": {
+            "waste_glass": "L3"
+          },
+          "physics": {
+            "bin": "L3",
+            "settled_inside": true,
+            "support": "floor",
+            "two_pad_contact_samples": 220,
+            "lift_m": 0.24048695992786562,
+            "unexpected_contacts": 0,
+            "contact_pairs": {},
+            "checkpoints": {
+              "before_close_on_target": {
+                "sim_s": 23.059999999998098,
+                "target_xyz_m": [
+                  -0.18198776098342492,
+                  -0.06439070401045645,
+                  0.8567572029870457
+                ],
+                "tcp_xyz_m": [
+                  -0.18232671975315126,
+                  -0.06472065287902241,
+                  0.8614473731763261
+                ],
+                "finger_positions_m": [
+                  0.06000178309407859,
+                  0.059997882684118216
+                ],
+                "finger_velocities_m_s": [
+                  -7.059879152292662e-05,
+                  0.0003828990752768747
+                ],
+                "both_pads": [],
+                "either_pad": []
+              },
+              "after_close_on_target": {
+                "sim_s": 24.819999999997123,
+                "target_xyz_m": [
+                  -0.181999631388591,
+                  -0.06507567475045883,
+                  0.856796204308312
+                ],
+                "tcp_xyz_m": [
+                  -0.18220987196257604,
+                  -0.06497257834805063,
+                  0.8595872961525425
+                ],
+                "finger_positions_m": [
+                  0.02838231361385167,
+                  0.02857431223290725
+                ],
+                "finger_velocities_m_s": [
+                  0.0029625538623579803,
+                  -0.003142891633881369
+                ],
+                "both_pads": [
+                  "waste_glass"
+                ],
+                "either_pad": [
+                  "waste_glass"
+                ]
+              },
+              "after_lift": {
+                "sim_s": 25.919999999996513,
+                "target_xyz_m": [
+                  -0.18195960289487012,
+                  -0.06808407800457518,
+                  1.0941998362291985
+                ],
+                "tcp_xyz_m": [
+                  -0.18217567175637844,
+                  -0.06500498236950678,
+                  1.0979413274128538
+                ],
+                "finger_positions_m": [
+                  0.025396151449558285,
+                  0.03155990367140389
+                ],
+                "finger_velocities_m_s": [
+                  -0.0015016046122963691,
+                  0.001711214371567562
+                ],
+                "both_pads": [
+                  "waste_glass"
+                ],
+                "either_pad": [
+                  "waste_glass"
+                ]
+              },
+              "before_release": {
+                "sim_s": 27.739999999995504,
+                "target_xyz_m": [
+                  -0.655386630741373,
+                  -0.38514031277927596,
+                  0.8601934107317365
+                ],
+                "tcp_xyz_m": [
+                  -0.6399078074564309,
+                  -0.3845621049719673,
+                  0.8646087426788985
+                ],
+                "finger_positions_m": [
+                  0.04395097800165754,
+                  0.013005175197629922
+                ],
+                "finger_velocities_m_s": [
+                  -0.004483848999390563,
+                  0.004686468367774371
+                ],
+                "both_pads": [
+                  "waste_glass"
+                ],
+                "either_pad": [
+                  "waste_glass"
+                ]
+              },
+              "after_release": {
+                "sim_s": 29.29999999999464,
+                "target_xyz_m": [
+                  -0.5772354721302869,
+                  -0.38865314946154916,
+                  0.5685230298124557
+                ],
+                "tcp_xyz_m": [
+                  -0.6399439360340353,
+                  -0.3848693442913641,
+                  0.8650350922548466
+                ],
+                "finger_positions_m": [
+                  0.06000000132895202,
+                  0.060000001319205305
+                ],
+                "finger_velocities_m_s": [
+                  -6.122020194562065e-09,
+                  -6.5894919231955125e-09
+                ],
+                "both_pads": [],
+                "either_pad": []
+              }
+            },
+            "first_contacts": [],
+            "stages_sim_s": {
+              "home": 0.019999999999988916,
+              "open_before_pick": 0.19999999999988916,
+              "transfer_above_pick": 1.3599999999992463,
+              "grasp": 1.0999999999993904,
+              "close_on_target": 1.7599999999990246,
+              "lift": 1.0999999999993904,
+              "place": 1.399999999999224,
+              "release": 1.9799999999989026,
+              "confirm_release": 0.0,
+              "return_home": 1.4999999999991687,
+              "verify_settled": 0.19999999999988916
+            },
+            "post_close_route": "place",
+            "empty_return_rejection": null,
+            "empty_return_plan_wall_s": 0.0,
+            "release_settled": true,
+            "carry_route": {
+              "used": "direct",
+              "taught_s": 2.7800000000000002,
+              "direct_s": 1.4000000000000001,
+              "selected_s": 1.4000000000000001,
+              "compute_wall_s": 0.017316084005869925
+            },
+            "success": true
+          },
+          "verified_success": true,
+          "failure_reasons": []
+        },
+        {
+          "observation_id": "sim-26b4ce02bf7846aca2d23a635fd082f7-7",
+          "prediction": "beverage_can",
+          "destination": "R3",
+          "start_sim_s": 31.15999999999361,
+          "end_sim_s": 41.84000000000517,
+          "execute_wall_s": 0.505238083016593,
+          "referee_target_at_capture_m": [
+            0.03499927019078894,
+            0.00203530662864083,
+            0.8628049360810179
+          ],
+          "candidate_id": 1,
+          "backend": "mobilesam_rgbd_jaws_cpu_v1",
+          "transfer_motion": "joint",
+          "camera_grasp": {
+            "board_lift_m": 0.0,
+            "candidate_id": 1,
+            "score": 0.9129809245896578,
+            "width_m": 0.05924544262334007,
+            "depth_m": 0.0,
+            "T_camera_grasp": [
+              [
+                0.0,
+                -0.9999978074193472,
+                0.002094076526371391,
+                0.0354125052690506
+              ],
+              [
+                0.3810052968961934,
+                -0.001936126312048203,
+                -0.9245708275475424,
+                -0.06903302426936304
+              ],
+              [
+                0.9245728547480959,
+                0.0007978542486534734,
+                0.3810044615113508,
+                0.9655414006823673
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          },
+          "actual_arrivals": {
+            "beverage_can": "R3"
+          },
+          "physics": {
+            "bin": "R3",
+            "settled_inside": true,
+            "support": "floor",
+            "two_pad_contact_samples": 225,
+            "lift_m": 0.2491036354854631,
+            "unexpected_contacts": 0,
+            "contact_pairs": {},
+            "checkpoints": {
+              "before_close_on_target": {
+                "sim_s": 33.81999999999537,
+                "target_xyz_m": [
+                  0.035010978499833666,
+                  0.0020242376379737584,
+                  0.8628049182082498
+                ],
+                "tcp_xyz_m": [
+                  0.03552438440273608,
+                  0.0018928636665600507,
+                  0.865173913398105
+                ],
+                "finger_positions_m": [
+                  0.060000413476911534,
+                  0.0599995045795653
+                ],
+                "finger_velocities_m_s": [
+                  -2.271791343786474e-05,
+                  0.00010972224649167416
+                ],
+                "both_pads": [],
+                "either_pad": []
+              },
+              "after_close_on_target": {
+                "sim_s": 35.57999999999752,
+                "target_xyz_m": [
+                  0.033843724790444105,
+                  0.0019945060374364286,
+                  0.862981935736411
+                ],
+                "tcp_xyz_m": [
+                  0.035410114612526675,
+                  0.0016988069749380096,
+                  0.8635958405087754
+                ],
+                "finger_positions_m": [
+                  0.026737515779568143,
+                  0.029894279277038496
+                ],
+                "finger_velocities_m_s": [
+                  -0.006804733412006966,
+                  0.005294660878100709
+                ],
+                "both_pads": [
+                  "beverage_can"
+                ],
+                "either_pad": [
+                  "beverage_can"
+                ]
+              },
+              "after_lift": {
+                "sim_s": 36.89999999999913,
+                "target_xyz_m": [
+                  0.03436418061942687,
+                  0.001654245559437184,
+                  1.0973301157230508
+                ],
+                "tcp_xyz_m": [
+                  0.03539471608400676,
+                  0.0016114828722726252,
+                  1.0983888545142106
+                ],
+                "finger_positions_m": [
+                  0.027284846475663593,
+                  0.0293460594793167
+                ],
+                "finger_velocities_m_s": [
+                  -0.00026152128182132205,
+                  -0.0003034081047852165
+                ],
+                "both_pads": [
+                  "beverage_can"
+                ],
+                "either_pad": [
+                  "beverage_can"
+                ]
+              },
+              "before_release": {
+                "sim_s": 38.580000000001185,
+                "target_xyz_m": [
+                  0.659417582883476,
+                  -0.3863932746601795,
+                  0.8645256818656524
+                ],
+                "tcp_xyz_m": [
+                  0.6402826601087249,
+                  -0.3844307443225281,
+                  0.8647987467383287
+                ],
+                "finger_positions_m": [
+                  0.0474484065973776,
+                  0.00919036888287201
+                ],
+                "finger_velocities_m_s": [
+                  -0.0032051634446472748,
+                  0.001706744544940074
+                ],
+                "both_pads": [
+                  "beverage_can"
+                ],
+                "either_pad": [
+                  "beverage_can"
+                ]
+              },
+              "after_release": {
+                "sim_s": 40.14000000000309,
+                "target_xyz_m": [
+                  0.566395921293549,
+                  -0.38850478225692797,
+                  0.5684097401673557
+                ],
+                "tcp_xyz_m": [
+                  0.6399439625664763,
+                  -0.38486939911076634,
+                  0.8650350791358459
+                ],
+                "finger_positions_m": [
+                  0.060000001324345485,
+                  0.06000000132381175
+                ],
+                "finger_velocities_m_s": [
+                  -6.233114664543978e-09,
+                  -6.4783951853426305e-09
+                ],
+                "both_pads": [],
+                "either_pad": []
+              }
+            },
+            "first_contacts": [],
+            "stages_sim_s": {
+              "home": 0.019999999999988916,
+              "open_before_pick": 0.19999999999988916,
+              "transfer_above_pick": 1.1600000000003163,
+              "grasp": 1.2800000000015643,
+              "close_on_target": 1.760000000002151,
+              "lift": 1.3200000000016132,
+              "place": 1.540000000001882,
+              "release": 1.7000000000020776,
+              "confirm_release": 0.0,
+              "return_home": 1.5000000000018332,
+              "verify_settled": 0.20000000000024443
+            },
+            "post_close_route": "place",
+            "empty_return_rejection": null,
+            "empty_return_plan_wall_s": 0.0,
+            "release_settled": true,
+            "carry_route": {
+              "used": "direct",
+              "taught_s": 2.58,
+              "direct_s": 1.54,
+              "selected_s": 1.54,
+              "compute_wall_s": 0.02321187499910593
+            },
+            "success": true
+          },
+          "verified_success": true,
+          "failure_reasons": []
+        },
+        {
+          "observation_id": "sim-26b4ce02bf7846aca2d23a635fd082f7-9",
+          "prediction": "cardboard_box",
+          "destination": "L1",
+          "start_sim_s": 42.000000000005365,
+          "end_sim_s": 54.700000000020886,
+          "execute_wall_s": 0.5927674159756862,
+          "referee_target_at_capture_m": [
+            -0.17240003515140775,
+            0.13465134177011065,
+            0.8489793220034327
+          ],
+          "candidate_id": 3,
+          "backend": "mobilesam_rgbd_jaws_cpu_v1",
+          "transfer_motion": "joint",
+          "camera_grasp": {
+            "board_lift_m": 0.0,
+            "candidate_id": 3,
+            "score": 0.881477072780834,
+            "width_m": 0.0650176363224354,
+            "depth_m": 0.0,
+            "T_camera_grasp": [
+              [
+                0.27959189609508106,
+                0.5451313239940085,
+                -0.7903544845438005,
+                -0.17233172059059143
+              ],
+              [
+                0.1758937014270593,
+                0.7801699961415874,
+                0.6003300616483602,
+                -0.18643141848049483
+              ],
+              [
+                0.9438695764967985,
+                -0.30686579594502655,
+                0.12224404215657891,
+                1.029072203739783
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          },
+          "actual_arrivals": {
+            "cardboard_box": "L1"
+          },
+          "physics": {
+            "bin": "L1",
+            "settled_inside": true,
+            "support": "floor",
+            "two_pad_contact_samples": 298,
+            "lift_m": 0.2494568992016173,
+            "unexpected_contacts": 0,
+            "contact_pairs": {},
+            "checkpoints": {
+              "before_close_on_target": {
+                "sim_s": 45.86000000001008,
+                "target_xyz_m": [
+                  -0.17240003515140775,
+                  0.13465134177011065,
+                  0.8489793220034327
+                ],
+                "tcp_xyz_m": [
+                  -0.17245951726912145,
+                  0.13437330732238884,
+                  0.8500803142521728
+                ],
+                "finger_positions_m": [
+                  0.060000443578466074,
+                  0.05999948885887187
+                ],
+                "finger_velocities_m_s": [
+                  -2.6455543685737558e-05,
+                  8.782639165101709e-05
+                ],
+                "both_pads": [],
+                "either_pad": []
+              },
+              "after_close_on_target": {
+                "sim_s": 47.62000000001223,
+                "target_xyz_m": [
+                  -0.17221105177832205,
+                  0.13430837739580723,
+                  0.849337980014222
+                ],
+                "tcp_xyz_m": [
+                  -0.17231307055344616,
+                  0.13443395038799955,
+                  0.8496036750830683
+                ],
+                "finger_positions_m": [
+                  0.030297356652943693,
+                  0.030625996805723085
+                ],
+                "finger_velocities_m_s": [
+                  -3.7948051093851416e-05,
+                  3.755524528255926e-05
+                ],
+                "both_pads": [
+                  "cardboard_box"
+                ],
+                "either_pad": [
+                  "cardboard_box"
+                ]
+              },
+              "after_lift": {
+                "sim_s": 50.34000000001556,
+                "target_xyz_m": [
+                  -0.23851868481561006,
+                  0.07194517591598472,
+                  1.0978277074743414
+                ],
+                "tcp_xyz_m": [
+                  -0.2463208610925521,
+                  0.08229319270612352,
+                  1.0986011157502482
+                ],
+                "finger_positions_m": [
+                  0.017521251536085167,
+                  0.04340212934271164
+                ],
+                "finger_velocities_m_s": [
+                  -0.004700917618336491,
+                  0.004699986545491505
+                ],
+                "both_pads": [
+                  "cardboard_box"
+                ],
+                "either_pad": [
+                  "cardboard_box"
+                ]
+              },
+              "before_release": {
+                "sim_s": 51.98000000001756,
+                "target_xyz_m": [
+                  -0.6591929755164017,
+                  0.13444126385707103,
+                  0.8639264345800468
+                ],
+                "tcp_xyz_m": [
+                  -0.639818295576512,
+                  0.1350950942354828,
+                  0.865071487209785
+                ],
+                "finger_positions_m": [
+                  0.04982644573799405,
+                  0.011096638129660533
+                ],
+                "finger_velocities_m_s": [
+                  -0.005046434774253148,
+                  0.005046267032637075
+                ],
+                "both_pads": [
+                  "cardboard_box"
+                ],
+                "either_pad": [
+                  "cardboard_box"
+                ]
+              },
+              "after_release": {
+                "sim_s": 53.54000000001947,
+                "target_xyz_m": [
+                  -0.6397842337163601,
+                  0.12227149561536199,
+                  0.5689793219942944
+                ],
+                "tcp_xyz_m": [
+                  -0.6398525512436941,
+                  0.13509078190883417,
+                  0.865094764765516
+                ],
+                "finger_positions_m": [
+                  0.06000000132407897,
+                  0.06000000132407835
+                ],
+                "finger_velocities_m_s": [
+                  -6.355768367510895e-09,
+                  -6.35574547116294e-09
+                ],
+                "both_pads": [],
+                "either_pad": []
+              }
+            },
+            "first_contacts": [],
+            "stages_sim_s": {
+              "home": 0.020000000000024443,
+              "open_before_pick": 0.20000000000024443,
+              "transfer_above_pick": 0.9400000000011488,
+              "grasp": 2.7000000000032998,
+              "close_on_target": 1.760000000002151,
+              "lift": 2.720000000003324,
+              "place": 1.3200000000016132,
+              "release": 1.8800000000022976,
+              "confirm_release": 0.0,
+              "return_home": 0.9600000000011732,
+              "verify_settled": 0.20000000000024443
+            },
+            "post_close_route": "place",
+            "empty_return_rejection": null,
+            "empty_return_plan_wall_s": 0.0,
+            "release_settled": true,
+            "carry_route": {
+              "used": "direct",
+              "taught_s": 1.9000000000000001,
+              "direct_s": 1.32,
+              "selected_s": 1.32,
+              "compute_wall_s": 0.019453792017884552
+            },
+            "success": true
+          },
+          "verified_success": true,
+          "failure_reasons": []
+        },
+        {
+          "observation_id": "sim-26b4ce02bf7846aca2d23a635fd082f7-11",
+          "prediction": "takeout_container",
+          "destination": "R1",
+          "start_sim_s": 54.86000000002108,
+          "end_sim_s": 64.54000000003099,
+          "execute_wall_s": 0.43616699997801334,
+          "referee_target_at_capture_m": [
+            0.016182834232219428,
+            -0.19507836104621104,
+            0.8469793220034327
+          ],
+          "candidate_id": 1,
+          "backend": "mobilesam_rgbd_jaws_cpu_v1",
+          "transfer_motion": "joint",
+          "camera_grasp": {
+            "board_lift_m": 0.0,
+            "candidate_id": 1,
+            "score": 0.8922671933611181,
+            "width_m": 0.07517908202990915,
+            "depth_m": 0.0,
+            "T_camera_grasp": [
+              [
+                0.0,
+                -0.6263900333623906,
+                -0.7795097985941315,
+                0.016160301864147186
+              ],
+              [
+                0.3810052968961935,
+                0.7207135997902894,
+                -0.5791432213316204,
+                0.11872213639820925
+              ],
+              [
+                0.924572854748096,
+                -0.29699736224684903,
+                0.2386579206340541,
+                0.9045493106369858
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          },
+          "actual_arrivals": {
+            "takeout_container": "R1"
+          },
+          "physics": {
+            "bin": "R1",
+            "settled_inside": true,
+            "support": "stack",
+            "two_pad_contact_samples": 226,
+            "lift_m": 0.2511782833828162,
+            "unexpected_contacts": 0,
+            "contact_pairs": {},
+            "checkpoints": {
+              "before_close_on_target": {
+                "sim_s": 57.24000000002399,
+                "target_xyz_m": [
+                  0.016182834232219428,
+                  -0.19507836104621104,
+                  0.8469793220034327
+                ],
+                "tcp_xyz_m": [
+                  0.016302749878163318,
+                  -0.19454563804876124,
+                  0.8498683867102861
+                ],
+                "finger_positions_m": [
+                  0.06000145570490216,
+                  0.05999907509652485
+                ],
+                "finger_velocities_m_s": [
+                  -4.3449728713777285e-05,
+                  0.0001518898776155394
+                ],
+                "both_pads": [],
+                "either_pad": []
+              },
+              "after_close_on_target": {
+                "sim_s": 59.00000000002614,
+                "target_xyz_m": [
+                  0.016167675214172433,
+                  -0.1950977558256099,
+                  0.8469794586866486
+                ],
+                "tcp_xyz_m": [
+                  0.0161610271737716,
+                  -0.19512643046909878,
+                  0.8484448111093218
+                ],
+                "finger_positions_m": [
+                  0.032344567125200445,
+                  0.03229149902463681
+                ],
+                "finger_velocities_m_s": [
+                  1.1251268313713679e-06,
+                  -1.1251907629463785e-06
+                ],
+                "both_pads": [
+                  "takeout_container"
+                ],
+                "either_pad": [
+                  "takeout_container"
+                ]
+              },
+              "after_lift": {
+                "sim_s": 60.02000000002739,
+                "target_xyz_m": [
+                  0.016147045716149302,
+                  -0.19585498305850776,
+                  1.0963564752615715
+                ],
+                "tcp_xyz_m": [
+                  0.016196367087394418,
+                  -0.19558578042226388,
+                  1.0979373705015723
+                ],
+                "finger_positions_m": [
+                  0.03208274938374028,
+                  0.03255341538851638
+                ],
+                "finger_velocities_m_s": [
+                  -0.0011546168084732604,
+                  0.0011548758994318897
+                ],
+                "both_pads": [
+                  "takeout_container"
+                ],
+                "either_pad": [
+                  "takeout_container"
+                ]
+              },
+              "before_release": {
+                "sim_s": 61.82000000002959,
+                "target_xyz_m": [
+                  0.6623035251547357,
+                  0.13289347614885433,
+                  0.8622783267893197
+                ],
+                "tcp_xyz_m": [
+                  0.639966111880525,
+                  0.1351935418813696,
+                  0.8651241639472711
+                ],
+                "finger_positions_m": [
+                  0.054646040254988794,
+                  0.009990205337807007
+                ],
+                "finger_velocities_m_s": [
+                  -0.003922638041439203,
+                  0.00391857937649991
+                ],
+                "both_pads": [
+                  "takeout_container"
+                ],
+                "either_pad": [
+                  "takeout_container"
+                ]
+              },
+              "after_release": {
+                "sim_s": 63.380000000031494,
+                "target_xyz_m": [
+                  0.6398069378954561,
+                  0.13283324090299808,
+                  0.6143995960927972
+                ],
+                "tcp_xyz_m": [
+                  0.6398525204196371,
+                  0.13509085391621264,
+                  0.865094807116551
+                ],
+                "finger_positions_m": [
+                  0.060000001324079205,
+                  0.06000000132407802
+                ],
+                "finger_velocities_m_s": [
+                  -6.355775429700968e-09,
+                  -6.355732136627583e-09
+                ],
+                "both_pads": [],
+                "either_pad": []
+              }
+            },
+            "first_contacts": [],
+            "stages_sim_s": {
+              "home": 0.020000000000024443,
+              "open_before_pick": 0.20000000000024443,
+              "transfer_above_pick": 1.1600000000014177,
+              "grasp": 1.0000000000012221,
+              "close_on_target": 1.760000000002151,
+              "lift": 1.0200000000012466,
+              "place": 1.6800000000020532,
+              "release": 1.6800000000020532,
+              "confirm_release": 0.0,
+              "return_home": 0.9599999999999582,
+              "verify_settled": 0.19999999999953388
+            },
+            "post_close_route": "place",
+            "empty_return_rejection": null,
+            "empty_return_plan_wall_s": 0.0,
+            "release_settled": true,
+            "carry_route": {
+              "used": "blended",
+              "taught_s": 2.12,
+              "direct_s": 1.4000000000000001,
+              "direct_rejection": "Loaded TCP approaches R2_liner_0_-1",
+              "selected_s": 1.68,
+              "compute_wall_s": 0.03646874998230487
+            },
+            "success": true
+          },
+          "verified_success": true,
+          "failure_reasons": []
+        },
+        {
+          "observation_id": "sim-26b4ce02bf7846aca2d23a635fd082f7-13",
+          "prediction": "fabric",
+          "destination": "R2",
+          "start_sim_s": 64.70000000003061,
+          "end_sim_s": 73.82000000000936,
+          "execute_wall_s": 0.41638174996478483,
+          "referee_target_at_capture_m": [
+            0.18789064314984,
+            -0.07936175415153966,
+            0.8459793220034327
+          ],
+          "candidate_id": 1,
+          "backend": "mobilesam_rgbd_jaws_cpu_v1",
+          "transfer_motion": "joint",
+          "camera_grasp": {
+            "board_lift_m": 0.0,
+            "candidate_id": 1,
+            "score": 0.8722466639037865,
+            "width_m": 0.09057948930477963,
+            "depth_m": 0.0,
+            "T_camera_grasp": [
+              [
+                0.0,
+                -0.9999978074193472,
+                0.002094076526371391,
+                0.18781493604183197
+              ],
+              [
+                0.3810052968961934,
+                -0.001936126312048203,
+                -0.9245708275475424,
+                0.01236534526297818
+              ],
+              [
+                0.9245728547480959,
+                0.0007978542486534734,
+                0.3810044615113508,
+                0.9500418477258228
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          },
+          "actual_arrivals": {
+            "fabric": "R2"
+          },
+          "physics": {
+            "bin": "R2",
+            "settled_inside": true,
+            "support": "floor",
+            "two_pad_contact_samples": 228,
+            "lift_m": 0.252305745998164,
+            "unexpected_contacts": 0,
+            "contact_pairs": {},
+            "checkpoints": {
+              "before_close_on_target": {
+                "sim_s": 66.92000000002544,
+                "target_xyz_m": [
+                  0.18789064314984,
+                  -0.07936175415153966,
+                  0.8459793220034327
+                ],
+                "tcp_xyz_m": [
+                  0.18794806692899937,
+                  -0.0791521791067081,
+                  0.8488568179101685
+                ],
+                "finger_positions_m": [
+                  0.060000262278215734,
+                  0.0599996819758123
+                ],
+                "finger_velocities_m_s": [
+                  -1.628790631287231e-05,
+                  7.489065493078983e-05
+                ],
+                "both_pads": [],
+                "either_pad": []
+              },
+              "after_close_on_target": {
+                "sim_s": 68.68000000002134,
+                "target_xyz_m": [
+                  0.18788919148537367,
+                  -0.07922368275191154,
+                  0.8460002278025638
+                ],
+                "tcp_xyz_m": [
+                  0.18779862865939928,
+                  -0.07945796239822223,
+                  0.8469059389579647
+                ],
+                "finger_positions_m": [
+                  0.033582324569571234,
+                  0.03340755263776938
+                ],
+                "finger_velocities_m_s": [
+                  -0.0007050815503276277,
+                  0.00045479528978116415
+                ],
+                "both_pads": [
+                  "fabric"
+                ],
+                "either_pad": [
+                  "fabric"
+                ]
+              },
+              "after_lift": {
+                "sim_s": 69.80000000001873,
+                "target_xyz_m": [
+                  0.1877870362864241,
+                  -0.07964512099572658,
+                  1.0968989818988804
+                ],
+                "tcp_xyz_m": [
+                  0.18778248851032467,
+                  -0.07958301862950655,
+                  1.0979599991704003
+                ],
+                "finger_positions_m": [
+                  0.03349163884391579,
+                  0.03348162645871382
+                ],
+                "finger_velocities_m_s": [
+                  -6.69158613793511e-05,
+                  6.691502384642659e-05
+                ],
+                "both_pads": [
+                  "fabric"
+                ],
+                "either_pad": [
+                  "fabric"
+                ]
+              },
+              "before_release": {
+                "sim_s": 71.16000000001556,
+                "target_xyz_m": [
+                  0.6619394519154514,
+                  -0.1262465342766156,
+                  0.864162349824667
+                ],
+                "tcp_xyz_m": [
+                  0.6399825734958826,
+                  -0.12470399014311752,
+                  0.8650781369570879
+                ],
+                "finger_positions_m": [
+                  0.05542682421798044,
+                  0.011546595297047052
+                ],
+                "finger_velocities_m_s": [
+                  -0.007215298227615254,
+                  0.007212411127495458
+                ],
+                "both_pads": [
+                  "fabric"
+                ],
+                "either_pad": [
+                  "fabric"
+                ]
+              },
+              "after_release": {
+                "sim_s": 72.72000000001192,
+                "target_xyz_m": [
+                  0.6399941773332213,
+                  -0.12629530120103186,
+                  0.5659793219392687
+                ],
+                "tcp_xyz_m": [
+                  0.6399428419264761,
+                  -0.12485354548422008,
+                  0.865143970610865
+                ],
+                "finger_positions_m": [
+                  0.060000001324038536,
+                  0.060000001324118694
+                ],
+                "finger_velocities_m_s": [
+                  -6.353950449244354e-09,
+                  -6.357559930346493e-09
+                ],
+                "both_pads": [],
+                "either_pad": []
+              }
+            },
+            "first_contacts": [],
+            "stages_sim_s": {
+              "home": 0.01999999999995339,
+              "open_before_pick": 0.19999999999953388,
+              "transfer_above_pick": 0.9199999999978559,
+              "grasp": 1.079999999997483,
+              "close_on_target": 1.7599999999958982,
+              "lift": 1.1199999999973898,
+              "place": 1.1999999999972033,
+              "release": 1.7199999999959914,
+              "confirm_release": 0.0,
+              "return_home": 0.8999999999979025,
+              "verify_settled": 0.19999999999953388
+            },
+            "post_close_route": "place",
+            "empty_return_rejection": null,
+            "empty_return_plan_wall_s": 0.0,
+            "release_settled": true,
+            "carry_route": {
+              "used": "direct",
+              "taught_s": 1.82,
+              "direct_s": 1.2,
+              "selected_s": 1.2,
+              "compute_wall_s": 0.019292999990284443
+            },
+            "success": true
+          },
+          "verified_success": true,
+          "failure_reasons": []
+        },
+        {
+          "observation_id": "sim-26b4ce02bf7846aca2d23a635fd082f7-15",
+          "prediction": "other_plastic",
+          "destination": "R1",
+          "start_sim_s": 73.98000000000899,
+          "end_sim_s": 86.35999999998013,
+          "execute_wall_s": 0.6477642909740098,
+          "referee_target_at_capture_m": [
+            0.15447854735282399,
+            0.12761800506578524,
+            0.8547202905878606
+          ],
+          "candidate_id": 2,
+          "backend": "mobilesam_rgbd_jaws_cpu_v1",
+          "transfer_motion": "joint",
+          "camera_grasp": {
+            "board_lift_m": 0.0,
+            "candidate_id": 2,
+            "score": 0.8847868692968259,
+            "width_m": 0.0624716390024416,
+            "depth_m": 0.0,
+            "T_camera_grasp": [
+              [
+                -0.28933632813037513,
+                -0.9572252933534833,
+                0.0020559640975403304,
+                0.15508008003234863
+              ],
+              [
+                0.18940476739929824,
+                -0.05935565827073183,
+                -0.9801034332751143,
+                -0.18475524824927803
+              ],
+              [
+                0.9383018295359176,
+                -0.2831901191701197,
+                0.19847678225415635,
+                1.0134624332762634
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          },
+          "actual_arrivals": {
+            "other_plastic": "R1"
+          },
+          "physics": {
+            "bin": "R1",
+            "settled_inside": true,
+            "support": "stack",
+            "two_pad_contact_samples": 291,
+            "lift_m": 0.23838583957377923,
+            "unexpected_contacts": 0,
+            "contact_pairs": {},
+            "checkpoints": {
+              "before_close_on_target": {
+                "sim_s": 77.78000000000013,
+                "target_xyz_m": [
+                  0.15447850782617276,
+                  0.12761820435069,
+                  0.8547202905869121
+                ],
+                "tcp_xyz_m": [
+                  0.15523949360933248,
+                  0.12688632237904093,
+                  0.8638439142936085
+                ],
+                "finger_positions_m": [
+                  0.060000016966313144,
+                  0.05999990299962466
+                ],
+                "finger_velocities_m_s": [
+                  -4.00565678807958e-05,
+                  1.4679095446962623e-05
+                ],
+                "both_pads": [],
+                "either_pad": []
+              },
+              "after_close_on_target": {
+                "sim_s": 79.53999999999603,
+                "target_xyz_m": [
+                  0.16173932526079032,
+                  0.12810562842387066,
+                  0.8619929247493551
+                ],
+                "tcp_xyz_m": [
+                  0.15518052117957717,
+                  0.12695606603920848,
+                  0.8634626133562197
+                ],
+                "finger_positions_m": [
+                  0.036059881936086904,
+                  0.02251928093944879
+                ],
+                "finger_velocities_m_s": [
+                  0.012224572000159951,
+                  -0.002278572756140686
+                ],
+                "both_pads": [
+                  "other_plastic"
+                ],
+                "either_pad": [
+                  "other_plastic"
+                ]
+              },
+              "after_lift": {
+                "sim_s": 82.13999999998997,
+                "target_xyz_m": [
+                  0.24656772820390455,
+                  0.08309799573526318,
+                  1.0925020851721907
+                ],
+                "tcp_xyz_m": [
+                  0.2274233504501937,
+                  0.08132415773702031,
+                  1.0986849266767398
+                ],
+                "finger_positions_m": [
+                  0.049448816603237876,
+                  0.009094030081013638
+                ],
+                "finger_velocities_m_s": [
+                  0.0050742435418641004,
+                  0.008201054976559803
+                ],
+                "both_pads": [
+                  "other_plastic"
+                ],
+                "either_pad": [
+                  "other_plastic"
+                ]
+              },
+              "before_release": {
+                "sim_s": 83.63999999998647,
+                "target_xyz_m": [
+                  0.6599826620373888,
+                  0.13503744131899897,
+                  0.8643553935151914
+                ],
+                "tcp_xyz_m": [
+                  0.6399030920215018,
+                  0.13515099383817847,
+                  0.8651177218926452
+                ],
+                "finger_positions_m": [
+                  0.049336489719438735,
+                  0.009181096142606529
+                ],
+                "finger_velocities_m_s": [
+                  -0.0011298100055955516,
+                  0.001251942980667024
+                ],
+                "both_pads": [
+                  "other_plastic"
+                ],
+                "either_pad": [
+                  "other_plastic"
+                ]
+              },
+              "after_release": {
+                "sim_s": 85.19999999998284,
+                "target_xyz_m": [
+                  0.6397751410465916,
+                  0.12892793076204828,
+                  0.675876871437197
+                ],
+                "tcp_xyz_m": [
+                  0.639852520419665,
+                  0.13509085391617986,
+                  0.8650948071166245
+                ],
+                "finger_positions_m": [
+                  0.06000000132407875,
+                  0.0600000013240785
+                ],
+                "finger_velocities_m_s": [
+                  -6.355760554971963e-09,
+                  -6.355750117832075e-09
+                ],
+                "both_pads": [],
+                "either_pad": []
+              }
+            },
+            "first_contacts": [],
+            "stages_sim_s": {
+              "home": 0.01999999999995339,
+              "open_before_pick": 0.19999999999953388,
+              "transfer_above_pick": 0.9999999999976694,
+              "grasp": 2.579999999993987,
+              "close_on_target": 1.7599999999958982,
+              "lift": 2.5999999999939405,
+              "place": 1.3599999999968304,
+              "release": 1.699999999996038,
+              "confirm_release": 0.0,
+              "return_home": 0.9599999999977626,
+              "verify_settled": 0.19999999999953388
+            },
+            "post_close_route": "place",
+            "empty_return_rejection": null,
+            "empty_return_plan_wall_s": 0.0,
+            "release_settled": true,
+            "carry_route": {
+              "used": "direct",
+              "taught_s": 1.96,
+              "direct_s": 1.36,
+              "selected_s": 1.36,
+              "compute_wall_s": 0.023940332990605384
+            },
+            "success": true
+          },
+          "verified_success": true,
+          "failure_reasons": []
+        }
+      ],
+      "speed_profile": "ultra_fast",
+      "carry_route": "shortcut",
+      "task_wall_s": 26.504680374986492,
+      "first_to_final_capture_sim_s": 85.59999999997994,
+      "fixture_xy_yaw_m_rad": {
+        "cardboard_box": [
+          -0.17240003515179236,
+          0.1346513417707176,
+          0.5715789070907777
+        ],
+        "plastic_bottle": [
+          -0.17098671308298166,
+          -0.29462504064212247,
+          0.28286995752931593
+        ],
+        "waste_glass": [
+          -0.18199110219728093,
+          -0.06440151583165518,
+          -0.9310730132964297
+        ],
+        "takeout_container": [
+          0.016182834231771977,
+          -0.19507836104676035,
+          -0.6773328422742144
+        ],
+        "fabric": [
+          0.1878906431492117,
+          -0.07936175415118317,
+          1.0353668190744465
+        ],
+        "beverage_can": [
+          0.03500861499003156,
+          0.002025321690612713,
+          0.12683835897660137
+        ],
+        "plastic_bag": [
+          0.17605890085380907,
+          -0.262592040353245,
+          -0.25574730312697297
+        ],
+        "other_plastic": [
+          0.1544882798562898,
+          0.12762260328906583,
+          0.530324358905615
+        ]
+      },
+      "attempt_limit": 10,
+      "referee_left_on_table": [],
+      "referee_correct_bins": [
+        "beverage_can",
+        "cardboard_box",
+        "fabric",
+        "other_plastic",
+        "plastic_bag",
+        "plastic_bottle",
+        "takeout_container",
+        "waste_glass"
+      ],
+      "referee_expected": [
+        "beverage_can",
+        "cardboard_box",
+        "fabric",
+        "other_plastic",
+        "plastic_bag",
+        "plastic_bottle",
+        "takeout_container",
+        "waste_glass"
+      ],
+      "referee_final_bins": {
+        "cardboard_box": "L1",
+        "takeout_container": "R1",
+        "plastic_bottle": "L2",
+        "fabric": "R2",
+        "waste_glass": "L3",
+        "beverage_can": "R3",
+        "plastic_bag": "R1",
+        "other_plastic": "R1"
+      },
+      "outstanding": [],
+      "stop": "no_visual_candidates",
+      "passed": true
+    }
+  ],
+  "device": "cpu",
+  "backend": "mobilesam_rgbd_jaws_cpu_v1"
+}

@@ -1,0 +1,12 @@
+{
+  "observation_id": "sim-81776d0cdc564799b4eabf5a36c87ca9-5",
+  "backend": "mobilesam_rgbd_jaws_cpu_v1",
+  "objects": [],
+  "image_sha256": "00bf29e45690b4610e36f493b213f930c210d90f079987277d19ae6e40e027fd",
+  "timings": {
+    "point_cloud_s": 0.022117790998890996,
+    "segmentation_s": 0.0014697089791297913,
+    "classify_and_grasp_s": 3.462500171735883e-05,
+    "perception_s": 0.023622124979738146
+  }
+}

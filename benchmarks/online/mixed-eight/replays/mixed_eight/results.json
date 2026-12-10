@@ -1,0 +1,1326 @@
+[
+  {
+    "item": "waste_glass",
+    "bin": "L3",
+    "settled_inside": true,
+    "support": "floor",
+    "two_pad_contact_samples": 191,
+    "lift_m": 0.23925666795426448,
+    "unexpected_contacts": 0,
+    "contact_pairs": {},
+    "checkpoints": {
+      "before_close_on_target": {
+        "sim_s": 3.3799999999998493,
+        "target_xyz_m": [
+          -0.1600088167605254,
+          -0.2799932401569529,
+          0.8567549124541096
+        ],
+        "tcp_xyz_m": [
+          -0.1595452655316109,
+          -0.2797795271263847,
+          0.8607627617295981
+        ],
+        "finger_positions_m": [
+          0.06000131711656811,
+          0.05999893122671398
+        ],
+        "finger_velocities_m_s": [
+          -2.8045449674220748e-05,
+          0.0002624434888569088
+        ],
+        "both_pads": [],
+        "either_pad": []
+      },
+      "after_close_on_target": {
+        "sim_s": 5.139999999999656,
+        "target_xyz_m": [
+          -0.16000103839798097,
+          -0.28089708567546495,
+          0.8568087865004475
+        ],
+        "tcp_xyz_m": [
+          -0.159468072915154,
+          -0.28044242707786066,
+          0.8596183607255509
+        ],
+        "finger_positions_m": [
+          0.028037356254779863,
+          0.028931870971049496
+        ],
+        "finger_velocities_m_s": [
+          0.001905924580333583,
+          -0.0035102458545403174
+        ],
+        "both_pads": [
+          "waste_glass"
+        ],
+        "either_pad": [
+          "waste_glass"
+        ]
+      },
+      "after_lift": {
+        "sim_s": 5.999999999999561,
+        "target_xyz_m": [
+          -0.15996046394346494,
+          -0.2840274630915222,
+          1.0943481050883135
+        ],
+        "tcp_xyz_m": [
+          -0.1594573089389834,
+          -0.2805746723804123,
+          1.0978995735736314
+        ],
+        "finger_positions_m": [
+          0.025031285377865715,
+          0.03193636129977518
+        ],
+        "finger_velocities_m_s": [
+          -0.0029944718597039923,
+          0.0015170162577861825
+        ],
+        "both_pads": [
+          "waste_glass"
+        ],
+        "either_pad": [
+          "waste_glass"
+        ]
+      },
+      "before_release": {
+        "sim_s": 7.4599999999994,
+        "target_xyz_m": [
+          -0.6580488722452955,
+          -0.3854379377103145,
+          0.8598042868933186
+        ],
+        "tcp_xyz_m": [
+          -0.6403698749090387,
+          -0.3841105584407528,
+          0.8644762288593474
+        ],
+        "finger_positions_m": [
+          0.0461656647081761,
+          0.010790925316246704
+        ],
+        "finger_velocities_m_s": [
+          0.004995907148448502,
+          -0.005294288101184117
+        ],
+        "both_pads": [
+          "waste_glass"
+        ],
+        "either_pad": [
+          "waste_glass"
+        ]
+      },
+      "after_release": {
+        "sim_s": 9.019999999999682,
+        "target_xyz_m": [
+          -0.7058222661958689,
+          -0.3852738817686381,
+          0.5685259498665076
+        ],
+        "tcp_xyz_m": [
+          -0.6399439357474096,
+          -0.384869344495238,
+          0.8650350922996073
+        ],
+        "finger_positions_m": [
+          0.060000001324913343,
+          0.06000000132324398
+        ],
+        "finger_velocities_m_s": [
+          -6.045152696457781e-09,
+          -6.66636129412512e-09
+        ],
+        "both_pads": [],
+        "either_pad": []
+      }
+    },
+    "first_contacts": [],
+    "stages_sim_s": {
+      "home": 0.020000000000000018,
+      "open_before_pick": 0.20000000000000007,
+      "transfer_above_pick": 1.3399999999999477,
+      "grasp": 0.8999999999999009,
+      "close_on_target": 1.7599999999998066,
+      "lift": 0.8599999999999053,
+      "place": 1.3399999999998524,
+      "release": 1.680000000000268,
+      "confirm_release": 0.0,
+      "return_home": 1.500000000000501,
+      "verify_settled": 0.2000000000000668
+    },
+    "post_close_route": "place",
+    "empty_return_rejection": null,
+    "empty_return_plan_wall_s": 0.0,
+    "release_settled": true,
+    "carry_route": {
+      "used": "direct",
+      "taught_s": 2.7800000000000002,
+      "direct_s": 1.34,
+      "selected_s": 1.34,
+      "compute_wall_s": 0.016730708011891693
+    },
+    "success": true
+  },
+  {
+    "item": "plastic_bag",
+    "bin": "R1",
+    "settled_inside": true,
+    "support": "floor",
+    "two_pad_contact_samples": 247,
+    "lift_m": 0.25817608393184566,
+    "unexpected_contacts": 0,
+    "contact_pairs": {},
+    "checkpoints": {
+      "before_close_on_target": {
+        "sim_s": 13.880000000001305,
+        "target_xyz_m": [
+          0.03200000000100798,
+          0.020000000000156625,
+          0.8437293220034328
+        ],
+        "tcp_xyz_m": [
+          0.032686478348159936,
+          0.01767415659481749,
+          0.845803213138216
+        ],
+        "finger_positions_m": [
+          0.05999827170906763,
+          0.060001408007024845
+        ],
+        "finger_velocities_m_s": [
+          0.0003673862322845576,
+          -6.977504445038192e-05
+        ],
+        "both_pads": [],
+        "either_pad": []
+      },
+      "after_close_on_target": {
+        "sim_s": 15.640000000001892,
+        "target_xyz_m": [
+          0.03136608968625901,
+          0.017508676288021104,
+          0.8437305537710097
+        ],
+        "tcp_xyz_m": [
+          0.03255397671386798,
+          0.01749539784987826,
+          0.8442531728996091
+        ],
+        "finger_positions_m": [
+          0.02676226830719087,
+          0.02678885355929603
+        ],
+        "finger_velocities_m_s": [
+          -4.279887729729297e-06,
+          4.277744381333709e-06
+        ],
+        "both_pads": [
+          "plastic_bag"
+        ],
+        "either_pad": [
+          "plastic_bag"
+        ]
+      },
+      "after_lift": {
+        "sim_s": 17.060000000001423,
+        "target_xyz_m": [
+          0.03135847820071358,
+          0.017031104702343605,
+          1.097905764313379
+        ],
+        "tcp_xyz_m": [
+          0.03253218303808123,
+          0.017404466559050074,
+          1.098484159253593
+        ],
+        "finger_positions_m": [
+          0.02714392256509382,
+          0.026407291314299367
+        ],
+        "finger_velocities_m_s": [
+          0.0004384759915409211,
+          -0.0004386088956842084
+        ],
+        "both_pads": [
+          "plastic_bag"
+        ],
+        "either_pad": [
+          "plastic_bag"
+        ]
+      },
+      "before_release": {
+        "sim_s": 19.080000000000304,
+        "target_xyz_m": [
+          0.6576210894844929,
+          0.13329270106832067,
+          0.8640848646218645
+        ],
+        "tcp_xyz_m": [
+          0.6399903292386221,
+          0.13520993437448228,
+          0.8651456910999332
+        ],
+        "finger_positions_m": [
+          0.04440459233163749,
+          0.00914658134843987
+        ],
+        "finger_velocities_m_s": [
+          -0.00034361099970050277,
+          0.00033867570428915996
+        ],
+        "both_pads": [
+          "plastic_bag"
+        ],
+        "either_pad": [
+          "plastic_bag"
+        ]
+      },
+      "after_release": {
+        "sim_s": 20.63999999999944,
+        "target_xyz_m": [
+          0.6398123541809896,
+          0.13327647255277356,
+          0.5637293220028816
+        ],
+        "tcp_xyz_m": [
+          0.6398525204196723,
+          0.1350908539161711,
+          0.8650948071166443
+        ],
+        "finger_positions_m": [
+          0.06000000132407863,
+          0.060000001324078615
+        ],
+        "finger_velocities_m_s": [
+          -6.355758330239198e-09,
+          -6.355754246133411e-09
+        ],
+        "both_pads": [],
+        "either_pad": []
+      }
+    },
+    "first_contacts": [],
+    "stages_sim_s": {
+      "home": 0.02000000000000668,
+      "open_before_pick": 0.2000000000000668,
+      "transfer_above_pick": 1.3600000000004542,
+      "grasp": 1.4200000000004742,
+      "close_on_target": 1.7600000000005878,
+      "lift": 1.419999999999531,
+      "place": 1.899999999998947,
+      "release": 1.679999999999069,
+      "confirm_release": 0.0,
+      "return_home": 0.959999999999468,
+      "verify_settled": 0.19999999999988916
+    },
+    "post_close_route": "place",
+    "empty_return_rejection": null,
+    "empty_return_plan_wall_s": 0.0,
+    "release_settled": true,
+    "carry_route": {
+      "used": "blended",
+      "taught_s": 2.32,
+      "direct_s": 1.42,
+      "direct_rejection": "Loaded TCP approaches R1_liner_1_-1",
+      "selected_s": 1.9000000000000001,
+      "compute_wall_s": 0.034187541983556
+    },
+    "success": true
+  },
+  {
+    "item": "cardboard_box",
+    "bin": "L1",
+    "settled_inside": true,
+    "support": "floor",
+    "two_pad_contact_samples": 246,
+    "lift_m": 0.24980676616549258,
+    "unexpected_contacts": 0,
+    "contact_pairs": {},
+    "checkpoints": {
+      "before_close_on_target": {
+        "sim_s": 24.619999999997233,
+        "target_xyz_m": [
+          -0.17000000000051185,
+          -0.08000000000077379,
+          0.8489793220034327
+        ],
+        "tcp_xyz_m": [
+          -0.1700687067555222,
+          -0.07967904714741858,
+          0.8515035146819737
+        ],
+        "finger_positions_m": [
+          0.06000192767378315,
+          0.05999774199589954
+        ],
+        "finger_velocities_m_s": [
+          -7.047557733050185e-05,
+          0.0003806289279190058
+        ],
+        "both_pads": [],
+        "either_pad": []
+      },
+      "after_close_on_target": {
+        "sim_s": 26.379999999996258,
+        "target_xyz_m": [
+          -0.16999975671518683,
+          -0.08000132904144161,
+          0.8489793302182292
+        ],
+        "tcp_xyz_m": [
+          -0.16993739521655787,
+          -0.07999513431142266,
+          0.8496016942141287
+        ],
+        "finger_positions_m": [
+          0.030465371744928835,
+          0.03045770458973162
+        ],
+        "finger_velocities_m_s": [
+          1.2560033916708995e-07,
+          -1.2561346696452338e-07
+        ],
+        "both_pads": [
+          "cardboard_box"
+        ],
+        "either_pad": [
+          "cardboard_box"
+        ]
+      },
+      "after_lift": {
+        "sim_s": 27.519999999995626,
+        "target_xyz_m": [
+          -0.1698819754615511,
+          -0.08091666420227563,
+          1.0972010862619794
+        ],
+        "tcp_xyz_m": [
+          -0.1699074426554367,
+          -0.0801350063104501,
+          1.0979780957534853
+        ],
+        "finger_positions_m": [
+          0.029693114514053768,
+          0.031230114833590148
+        ],
+        "finger_velocities_m_s": [
+          -0.0008644727003345842,
+          0.0008646533877916755
+        ],
+        "both_pads": [
+          "cardboard_box"
+        ],
+        "either_pad": [
+          "cardboard_box"
+        ]
+      },
+      "before_release": {
+        "sim_s": 29.699999999994418,
+        "target_xyz_m": [
+          -0.6584100378172222,
+          0.13347211435766465,
+          0.8631552791019413
+        ],
+        "tcp_xyz_m": [
+          -0.6398185245269582,
+          0.1350962873967915,
+          0.8650710532082175
+        ],
+        "finger_positions_m": [
+          0.049045315183450754,
+          0.011877763787483503
+        ],
+        "finger_velocities_m_s": [
+          -0.004435653500535421,
+          0.004435597131254866
+        ],
+        "both_pads": [
+          "cardboard_box"
+        ],
+        "either_pad": [
+          "cardboard_box"
+        ]
+      },
+      "after_release": {
+        "sim_s": 31.259999999993553,
+        "target_xyz_m": [
+          -0.6397904291305989,
+          0.13351615823365334,
+          0.568979321999043
+        ],
+        "tcp_xyz_m": [
+          -0.6398525512436942,
+          0.13509078190883425,
+          0.8650947647655162
+        ],
+        "finger_positions_m": [
+          0.060000001324078976,
+          0.06000000132407835
+        ],
+        "finger_velocities_m_s": [
+          -6.3557682751747635e-09,
+          -6.355745853878156e-09
+        ],
+        "both_pads": [],
+        "either_pad": []
+      }
+    },
+    "first_contacts": [],
+    "stages_sim_s": {
+      "home": 0.019999999999988916,
+      "open_before_pick": 0.19999999999988916,
+      "transfer_above_pick": 1.2799999999992906,
+      "grasp": 1.159999999999357,
+      "close_on_target": 1.7599999999990246,
+      "lift": 1.1399999999993682,
+      "place": 1.7999999999990024,
+      "release": 1.9399999999989248,
+      "confirm_release": 0.0,
+      "return_home": 0.9599999999998587,
+      "verify_settled": 0.20000000000024443
+    },
+    "post_close_route": "place",
+    "empty_return_rejection": null,
+    "empty_return_plan_wall_s": 0.0,
+    "release_settled": true,
+    "carry_route": {
+      "used": "blended",
+      "taught_s": 2.24,
+      "direct_s": 1.28,
+      "direct_rejection": "Loaded TCP approaches L1_liner_1_-1",
+      "selected_s": 1.8,
+      "compute_wall_s": 0.02748041698941961
+    },
+    "success": true
+  },
+  {
+    "item": "beverage_can",
+    "bin": "R3",
+    "settled_inside": true,
+    "support": "floor",
+    "two_pad_contact_samples": 192,
+    "lift_m": 0.23600041178208797,
+    "unexpected_contacts": 0,
+    "contact_pairs": {},
+    "checkpoints": {
+      "before_close_on_target": {
+        "sim_s": 35.03999999999686,
+        "target_xyz_m": [
+          0.16000020940703838,
+          -0.2800061328390041,
+          0.8628008909585666
+        ],
+        "tcp_xyz_m": [
+          0.15993289406116826,
+          -0.27946110666924234,
+          0.8647738031398732
+        ],
+        "finger_positions_m": [
+          0.05999839607204487,
+          0.0600016603829419
+        ],
+        "finger_velocities_m_s": [
+          0.0002563038751992285,
+          -3.688399708114594e-05
+        ],
+        "both_pads": [],
+        "either_pad": []
+      },
+      "after_close_on_target": {
+        "sim_s": 36.79999999999901,
+        "target_xyz_m": [
+          0.160014920788894,
+          -0.2780106589159262,
+          0.8629951283673974
+        ],
+        "tcp_xyz_m": [
+          0.15985564349823708,
+          -0.28014151299859796,
+          0.8636436595567889
+        ],
+        "finger_positions_m": [
+          0.026182411834067172,
+          0.030448251829716742
+        ],
+        "finger_velocities_m_s": [
+          -0.0011818139998557816,
+          0.000566841587773846
+        ],
+        "both_pads": [
+          "beverage_can"
+        ],
+        "either_pad": [
+          "beverage_can"
+        ]
+      },
+      "after_lift": {
+        "sim_s": 37.66000000000006,
+        "target_xyz_m": [
+          0.15999113662411915,
+          -0.27846596375315924,
+          1.0971485745950398
+        ],
+        "tcp_xyz_m": [
+          0.15985418320024564,
+          -0.2803472180300058,
+          1.0981032811300162
+        ],
+        "finger_positions_m": [
+          0.02643331237554487,
+          0.030197617728337532
+        ],
+        "finger_velocities_m_s": [
+          0.0010233806084413166,
+          -0.001287636348955995
+        ],
+        "both_pads": [
+          "beverage_can"
+        ],
+        "either_pad": [
+          "beverage_can"
+        ]
+      },
+      "before_release": {
+        "sim_s": 39.14000000000187,
+        "target_xyz_m": [
+          0.6595574611724542,
+          -0.38526215403740394,
+          0.863521322532405
+        ],
+        "tcp_xyz_m": [
+          0.6403923830444955,
+          -0.3843233557056414,
+          0.8647640457965994
+        ],
+        "finger_positions_m": [
+          0.047493320282623125,
+          0.009167073911524859
+        ],
+        "finger_velocities_m_s": [
+          0.0037343357982158936,
+          0.005347785435893314
+        ],
+        "both_pads": [
+          "beverage_can"
+        ],
+        "either_pad": [
+          "beverage_can"
+        ]
+      },
+      "after_release": {
+        "sim_s": 40.700000000003776,
+        "target_xyz_m": [
+          0.6439036195934407,
+          -0.38555751408980743,
+          0.5828729838202327
+        ],
+        "tcp_xyz_m": [
+          0.6399439626239642,
+          -0.38486939906879075,
+          0.8650350791253867
+        ],
+        "finger_positions_m": [
+          0.06000000132478266,
+          0.060000001323374574
+        ],
+        "finger_velocities_m_s": [
+          -6.247133873953156e-09,
+          -6.464377453997056e-09
+        ],
+        "both_pads": [],
+        "either_pad": []
+      }
+    },
+    "first_contacts": [],
+    "stages_sim_s": {
+      "home": 0.020000000000024443,
+      "open_before_pick": 0.20000000000024443,
+      "transfer_above_pick": 1.360000000001662,
+      "grasp": 0.8800000000010755,
+      "close_on_target": 1.760000000002151,
+      "lift": 0.860000000001051,
+      "place": 1.360000000001662,
+      "release": 1.6800000000020532,
+      "confirm_release": 0.0,
+      "return_home": 1.5000000000018332,
+      "verify_settled": 0.20000000000024443
+    },
+    "post_close_route": "place",
+    "empty_return_rejection": null,
+    "empty_return_plan_wall_s": 0.0,
+    "release_settled": true,
+    "carry_route": {
+      "used": "direct",
+      "taught_s": 2.7800000000000002,
+      "direct_s": 1.36,
+      "selected_s": 1.36,
+      "compute_wall_s": 0.029936250008177012
+    },
+    "success": true
+  },
+  {
+    "item": "plastic_bottle",
+    "bin": "L2",
+    "settled_inside": true,
+    "support": "floor",
+    "two_pad_contact_samples": 271,
+    "lift_m": 0.23001567549746949,
+    "unexpected_contacts": 0,
+    "contact_pairs": {},
+    "checkpoints": {
+      "before_close_on_target": {
+        "sim_s": 46.30000000001062,
+        "target_xyz_m": [
+          -0.1599620128693798,
+          0.12000890658270073,
+          0.8618339666910156
+        ],
+        "tcp_xyz_m": [
+          -0.15903840704140587,
+          0.116083783431563,
+          0.8725740279620351
+        ],
+        "finger_positions_m": [
+          0.05999987651526861,
+          0.05999985200087606
+        ],
+        "finger_velocities_m_s": [
+          -3.0898006223446e-05,
+          1.4139680660230696e-05
+        ],
+        "both_pads": [],
+        "either_pad": []
+      },
+      "after_close_on_target": {
+        "sim_s": 48.06000000001277,
+        "target_xyz_m": [
+          -0.16609751294427602,
+          0.12034553946674632,
+          0.8673273131880802
+        ],
+        "tcp_xyz_m": [
+          -0.15897610404471302,
+          0.11612913270715201,
+          0.8721627526105141
+        ],
+        "finger_positions_m": [
+          0.032698467404171545,
+          0.01581212092658251
+        ],
+        "finger_velocities_m_s": [
+          0.006001453546976404,
+          -0.0064554770123080195
+        ],
+        "both_pads": [
+          "plastic_bottle"
+        ],
+        "either_pad": [
+          "plastic_bottle"
+        ]
+      },
+      "after_lift": {
+        "sim_s": 50.5400000000158,
+        "target_xyz_m": [
+          -0.2428599004908129,
+          0.07831764686923876,
+          1.0911555738621426
+        ],
+        "tcp_xyz_m": [
+          -0.2295555162604236,
+          0.07383717329956115,
+          1.09872516013937
+        ],
+        "finger_positions_m": [
+          0.03937260657056635,
+          0.009095215591189726
+        ],
+        "finger_velocities_m_s": [
+          0.0004452252941972374,
+          0.00024222280395476607
+        ],
+        "both_pads": [
+          "plastic_bottle"
+        ],
+        "either_pad": [
+          "plastic_bottle"
+        ]
+      },
+      "before_release": {
+        "sim_s": 52.000000000017586,
+        "target_xyz_m": [
+          -0.6551302654335108,
+          -0.12202560440466954,
+          0.8617068005912246
+        ],
+        "tcp_xyz_m": [
+          -0.6400555885606652,
+          -0.1246235496012048,
+          0.865137134151578
+        ],
+        "finger_positions_m": [
+          0.0392991323365979,
+          0.009170654011591232
+        ],
+        "finger_velocities_m_s": [
+          -0.0014958749459908357,
+          0.0010154373055351262
+        ],
+        "both_pads": [
+          "plastic_bottle"
+        ],
+        "either_pad": [
+          "plastic_bottle"
+        ]
+      },
+      "after_release": {
+        "sim_s": 53.56000000001949,
+        "target_xyz_m": [
+          -0.6421793304106121,
+          -0.19680361534569654,
+          0.5643520293434511
+        ],
+        "tcp_xyz_m": [
+          -0.6399427922414106,
+          -0.12485356072360114,
+          0.8651439670696982
+        ],
+        "finger_positions_m": [
+          0.06000000132407843,
+          0.0600000013240789
+        ],
+        "finger_velocities_m_s": [
+          -6.355764842711949e-09,
+          -6.355747840621182e-09
+        ],
+        "both_pads": [],
+        "either_pad": []
+      }
+    },
+    "first_contacts": [],
+    "stages_sim_s": {
+      "home": 0.020000000000024443,
+      "open_before_pick": 0.20000000000024443,
+      "transfer_above_pick": 0.9800000000011977,
+      "grasp": 2.4600000000030064,
+      "close_on_target": 1.760000000002151,
+      "lift": 2.480000000003031,
+      "place": 1.3400000000016377,
+      "release": 1.6800000000020532,
+      "confirm_release": 0.0,
+      "return_home": 0.9000000000010999,
+      "verify_settled": 0.20000000000024443
+    },
+    "post_close_route": "place",
+    "empty_return_rejection": null,
+    "empty_return_plan_wall_s": 0.0,
+    "release_settled": true,
+    "carry_route": {
+      "used": "direct",
+      "taught_s": 1.8800000000000001,
+      "direct_s": 1.34,
+      "selected_s": 1.34,
+      "compute_wall_s": 0.014334458974190056
+    },
+    "success": true
+  },
+  {
+    "item": "other_plastic",
+    "bin": "R1",
+    "settled_inside": true,
+    "support": "stack",
+    "two_pad_contact_samples": 216,
+    "lift_m": 0.2434519003267952,
+    "unexpected_contacts": 0,
+    "contact_pairs": {},
+    "checkpoints": {
+      "before_close_on_target": {
+        "sim_s": 57.12000000002384,
+        "target_xyz_m": [
+          0.03101883099483021,
+          -0.1999701119777274,
+          0.8547134602063771
+        ],
+        "tcp_xyz_m": [
+          0.03134985689878893,
+          -0.20007256272067184,
+          0.8575046375047349
+        ],
+        "finger_positions_m": [
+          0.060000252100116606,
+          0.059999706834393846
+        ],
+        "finger_velocities_m_s": [
+          -1.3363747740591052e-05,
+          5.737056896129325e-05
+        ],
+        "both_pads": [],
+        "either_pad": []
+      },
+      "after_close_on_target": {
+        "sim_s": 58.880000000025994,
+        "target_xyz_m": [
+          0.030938236800806096,
+          -0.19997690463795623,
+          0.8548498670900451
+        ],
+        "tcp_xyz_m": [
+          0.03121539018902165,
+          -0.20067161405098727,
+          0.8560776904663188
+        ],
+        "finger_positions_m": [
+          0.028979543836957618,
+          0.029545843182737428
+        ],
+        "finger_velocities_m_s": [
+          -0.0018390446155166012,
+          0.0024203462676998595
+        ],
+        "both_pads": [
+          "other_plastic"
+        ],
+        "either_pad": [
+          "other_plastic"
+        ]
+      },
+      "after_lift": {
+        "sim_s": 59.880000000027216,
+        "target_xyz_m": [
+          0.030848994420449024,
+          -0.2003783198185819,
+          1.0963979619782578
+        ],
+        "tcp_xyz_m": [
+          0.031247258518076523,
+          -0.20083131292485756,
+          1.0979028200961156
+        ],
+        "finger_positions_m": [
+          0.02887051462054463,
+          0.02966930772802097
+        ],
+        "finger_velocities_m_s": [
+          0.0008012574855196717,
+          0.001142163179511112
+        ],
+        "both_pads": [
+          "other_plastic"
+        ],
+        "either_pad": [
+          "other_plastic"
+        ]
+      },
+      "before_release": {
+        "sim_s": 61.64000000002937,
+        "target_xyz_m": [
+          0.6600786565134414,
+          0.13387810572003936,
+          0.8620588943334692
+        ],
+        "tcp_xyz_m": [
+          0.6399705179681018,
+          0.13519708729238483,
+          0.8651258787797365
+        ],
+        "finger_positions_m": [
+          0.04937915542483255,
+          0.009156427995201034
+        ],
+        "finger_velocities_m_s": [
+          -0.0008202442405266385,
+          0.0005147444356002534
+        ],
+        "both_pads": [
+          "other_plastic"
+        ],
+        "either_pad": [
+          "other_plastic"
+        ]
+      },
+      "after_release": {
+        "sim_s": 63.200000000031274,
+        "target_xyz_m": [
+          0.6463522306935704,
+          0.13402918775923625,
+          0.6220745596454467
+        ],
+        "tcp_xyz_m": [
+          0.639852520419665,
+          0.13509085391618036,
+          0.8650948071166245
+        ],
+        "finger_positions_m": [
+          0.06000000132407875,
+          0.0600000013240785
+        ],
+        "finger_velocities_m_s": [
+          -6.355760232607618e-09,
+          -6.35574952841126e-09
+        ],
+        "both_pads": [],
+        "either_pad": []
+      }
+    },
+    "first_contacts": [],
+    "stages_sim_s": {
+      "home": 0.020000000000024443,
+      "open_before_pick": 0.20000000000024443,
+      "transfer_above_pick": 1.1400000000013932,
+      "grasp": 0.9400000000011488,
+      "close_on_target": 1.760000000002151,
+      "lift": 1.0000000000012221,
+      "place": 1.6400000000020043,
+      "release": 1.6800000000020532,
+      "confirm_release": 0.0,
+      "return_home": 0.9600000000005977,
+      "verify_settled": 0.19999999999953388
+    },
+    "post_close_route": "place",
+    "empty_return_rejection": null,
+    "empty_return_plan_wall_s": 0.0,
+    "release_settled": true,
+    "carry_route": {
+      "used": "blended",
+      "taught_s": 2.1,
+      "direct_s": 1.3800000000000001,
+      "direct_rejection": "Loaded TCP approaches R2_liner_0_-1",
+      "selected_s": 1.6400000000000001,
+      "compute_wall_s": 0.030352666974067688
+    },
+    "success": true
+  },
+  {
+    "item": "takeout_container",
+    "bin": "R1",
+    "settled_inside": true,
+    "support": "stack",
+    "two_pad_contact_samples": 251,
+    "lift_m": 0.2510360746572806,
+    "unexpected_contacts": 0,
+    "contact_pairs": {},
+    "checkpoints": {
+      "before_close_on_target": {
+        "sim_s": 67.18000000002483,
+        "target_xyz_m": [
+          0.17000000000043983,
+          -0.0800000000002835,
+          0.8469793220034327
+        ],
+        "tcp_xyz_m": [
+          0.1700718155004046,
+          -0.07977406219418258,
+          0.8503691951622814
+        ],
+        "finger_positions_m": [
+          0.06000197148680544,
+          0.05999769446763337
+        ],
+        "finger_velocities_m_s": [
+          -7.155433534083156e-05,
+          0.0003852066718027974
+        ],
+        "both_pads": [],
+        "either_pad": []
+      },
+      "after_close_on_target": {
+        "sim_s": 68.94000000002073,
+        "target_xyz_m": [
+          0.16999242783776075,
+          -0.08004967591553774,
+          0.8469794957165957
+        ],
+        "tcp_xyz_m": [
+          0.1699378205956676,
+          -0.08009559820779769,
+          0.8484379374695641
+        ],
+        "finger_positions_m": [
+          0.032372085690376036,
+          0.032263980455671755
+        ],
+        "finger_velocities_m_s": [
+          1.4531725856688537e-06,
+          -1.4531755352197648e-06
+        ],
+        "both_pads": [
+          "takeout_container"
+        ],
+        "either_pad": [
+          "takeout_container"
+        ]
+      },
+      "after_lift": {
+        "sim_s": 70.08000000001807,
+        "target_xyz_m": [
+          0.16993354140459868,
+          -0.08061954789036761,
+          1.0963972877366122
+        ],
+        "tcp_xyz_m": [
+          0.16990779950766516,
+          -0.08025593642361517,
+          1.0979578572511397
+        ],
+        "finger_positions_m": [
+          0.03197030135738334,
+          0.032665939078283
+        ],
+        "finger_velocities_m_s": [
+          -0.0007021877900696758,
+          0.0007024384067381437
+        ],
+        "both_pads": [
+          "takeout_container"
+        ],
+        "either_pad": [
+          "takeout_container"
+        ]
+      },
+      "before_release": {
+        "sim_s": 72.28000000001295,
+        "target_xyz_m": [
+          0.6606979277858911,
+          0.13344076162067675,
+          0.862462597114912
+        ],
+        "tcp_xyz_m": [
+          0.639834135833175,
+          0.13509606982541533,
+          0.8650796708062582
+        ],
+        "finger_positions_m": [
+          0.05319468222533025,
+          0.011441385380102344
+        ],
+        "finger_velocities_m_s": [
+          0.004686809057761525,
+          -0.004686839944361292
+        ],
+        "both_pads": [
+          "takeout_container"
+        ],
+        "either_pad": [
+          "takeout_container"
+        ]
+      },
+      "after_release": {
+        "sim_s": 73.84000000000931,
+        "target_xyz_m": [
+          0.6361736155289733,
+          0.12019922850743604,
+          0.6831372253497359
+        ],
+        "tcp_xyz_m": [
+          0.6398525204196367,
+          0.13509085391621267,
+          0.8650948071165511
+        ],
+        "finger_positions_m": [
+          0.06000000132407922,
+          0.060000001324078026
+        ],
+        "finger_velocities_m_s": [
+          -6.355776514928819e-09,
+          -6.355733562459258e-09
+        ],
+        "both_pads": [],
+        "either_pad": []
+      }
+    },
+    "first_contacts": [],
+    "stages_sim_s": {
+      "home": 0.01999999999995339,
+      "open_before_pick": 0.19999999999953388,
+      "transfer_above_pick": 1.2799999999970169,
+      "grasp": 1.1599999999972965,
+      "close_on_target": 1.7599999999958982,
+      "lift": 1.1399999999973431,
+      "place": 1.799999999995805,
+      "release": 1.959999999995432,
+      "confirm_release": 0.0,
+      "return_home": 0.9599999999977626,
+      "verify_settled": 0.3199999999992542
+    },
+    "post_close_route": "place",
+    "empty_return_rejection": null,
+    "empty_return_plan_wall_s": 0.0,
+    "release_settled": true,
+    "carry_route": {
+      "used": "blended",
+      "taught_s": 2.24,
+      "direct_s": 1.28,
+      "direct_rejection": "Loaded TCP approaches R1_liner_1_-1",
+      "selected_s": 1.8,
+      "compute_wall_s": 0.02492983400588855
+    },
+    "success": true
+  },
+  {
+    "item": "fabric",
+    "bin": "R2",
+    "settled_inside": true,
+    "support": "floor",
+    "two_pad_contact_samples": 307,
+    "lift_m": 0.23124284622434466,
+    "unexpected_contacts": 0,
+    "contact_pairs": {},
+    "checkpoints": {
+      "before_close_on_target": {
+        "sim_s": 79.03999999999719,
+        "target_xyz_m": [
+          0.16000000000014067,
+          0.1200000000000451,
+          0.8459793220034327
+        ],
+        "tcp_xyz_m": [
+          0.16011221309871584,
+          0.1199394880192982,
+          0.8639500308616372
+        ],
+        "finger_positions_m": [
+          0.05999989562614539,
+          0.05999989121871927
+        ],
+        "finger_velocities_m_s": [
+          -2.5701548950569643e-05,
+          1.3125980266369913e-05
+        ],
+        "both_pads": [],
+        "either_pad": []
+      },
+      "after_close_on_target": {
+        "sim_s": 80.79999999999309,
+        "target_xyz_m": [
+          0.15634760963883002,
+          0.11684397856175463,
+          0.8492311796590242
+        ],
+        "tcp_xyz_m": [
+          0.1602993090138508,
+          0.11991146574057457,
+          0.8637655425721158
+        ],
+        "finger_positions_m": [
+          0.038949623752892466,
+          0.041584865223186884
+        ],
+        "finger_velocities_m_s": [
+          -0.0028349274986655794,
+          8.732192556967557e-06
+        ],
+        "both_pads": [
+          "fabric"
+        ],
+        "either_pad": [
+          "fabric"
+        ]
+      },
+      "after_lift": {
+        "sim_s": 83.35999999998712,
+        "target_xyz_m": [
+          0.24965707230711998,
+          0.07316847938086361,
+          1.0764870920510594
+        ],
+        "tcp_xyz_m": [
+          0.23276085213178763,
+          0.07517466161120143,
+          1.098680815919169
+        ],
+        "finger_positions_m": [
+          0.060041918722716976,
+          0.015200735567334683
+        ],
+        "finger_velocities_m_s": [
+          0.0005318522914462522,
+          -0.00045934204593008917
+        ],
+        "both_pads": [
+          "fabric"
+        ],
+        "either_pad": [
+          "fabric"
+        ]
+      },
+      "before_release": {
+        "sim_s": 84.81999999998372,
+        "target_xyz_m": [
+          0.6623707915555339,
+          -0.1311193664409522,
+          0.8502925141101478
+        ],
+        "tcp_xyz_m": [
+          0.640048239415326,
+          -0.12459213166610555,
+          0.865108983232983
+        ],
+        "finger_positions_m": [
+          0.0599196727957559,
+          0.015324878586787364
+        ],
+        "finger_velocities_m_s": [
+          -0.0020184371297400938,
+          0.0019886127428038938
+        ],
+        "both_pads": [
+          "fabric"
+        ],
+        "either_pad": [
+          "fabric"
+        ]
+      },
+      "after_release": {
+        "sim_s": 86.37999999998009,
+        "target_xyz_m": [
+          0.6399590472871866,
+          -0.13621779558285305,
+          0.5659793209273609
+        ],
+        "tcp_xyz_m": [
+          0.6399428419456892,
+          -0.12485354546805467,
+          0.8651439706085223
+        ],
+        "finger_positions_m": [
+          0.0600000013238452,
+          0.06000000132431204
+        ],
+        "finger_velocities_m_s": [
+          -6.357240577240435e-09,
+          -6.354270577537819e-09
+        ],
+        "both_pads": [],
+        "either_pad": []
+      }
+    },
+    "first_contacts": [],
+    "stages_sim_s": {
+      "home": 0.01999999999995339,
+      "open_before_pick": 0.19999999999953388,
+      "transfer_above_pick": 0.979999999997716,
+      "grasp": 2.5599999999940337,
+      "close_on_target": 1.7599999999958982,
+      "lift": 2.5599999999940337,
+      "place": 1.339999999996877,
+      "release": 1.6799999999960846,
+      "confirm_release": 0.0,
+      "return_home": 0.8999999999979025,
+      "verify_settled": 0.19999999999953388
+    },
+    "post_close_route": "place",
+    "empty_return_rejection": null,
+    "empty_return_plan_wall_s": 0.0,
+    "release_settled": true,
+    "carry_route": {
+      "used": "direct",
+      "taught_s": 1.8800000000000001,
+      "direct_s": 1.34,
+      "selected_s": 1.34,
+      "compute_wall_s": 0.016835582966450602
+    },
+    "success": true
+  }
+]
